@@ -2563,6 +2563,276 @@
       }
     },
     {
+      "name": "pet.cancel",
+      "summary": "Deprecated pre-rename name of ``companion.cancel`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionCancelParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionCancelResult"
+        }
+      }
+    },
+    {
+      "name": "pet.cells",
+      "summary": "Deprecated pre-rename name of ``companion.cells`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionCellsParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionCellsResult"
+        }
+      }
+    },
+    {
+      "name": "pet.disable",
+      "summary": "Deprecated pre-rename name of ``companion.disable`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/ProfileParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/OkResult"
+        }
+      }
+    },
+    {
+      "name": "pet.export",
+      "summary": "Deprecated pre-rename name of ``companion.export`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionSlugParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionExportResult"
+        }
+      }
+    },
+    {
+      "name": "pet.gallery",
+      "summary": "Deprecated pre-rename name of ``companion.gallery`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionGalleryParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/PetGalleryResult"
+        }
+      }
+    },
+    {
+      "name": "pet.generate",
+      "summary": "Deprecated pre-rename name of ``companion.generate`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionGenerateParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionGenerateResult"
+        }
+      }
+    },
+    {
+      "name": "pet.generate.status",
+      "summary": "Deprecated pre-rename name of ``companion.generate.status`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/ProfileParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionGenerateStatusResult"
+        }
+      }
+    },
+    {
+      "name": "pet.hatch",
+      "summary": "Deprecated pre-rename name of ``companion.hatch`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionHatchParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/PetHatchResult"
+        }
+      }
+    },
+    {
+      "name": "pet.info",
+      "summary": "Deprecated pre-rename name of ``companion.info`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionInfoParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionInfoResult"
+        }
+      }
+    },
+    {
+      "name": "pet.info.meta",
+      "summary": "Deprecated pre-rename name of ``companion.info.meta`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/ProfileParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionInfoMetaResult"
+        }
+      }
+    },
+    {
+      "name": "pet.remove",
+      "summary": "Deprecated pre-rename name of ``companion.remove`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionSlugParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionSlugResult"
+        }
+      }
+    },
+    {
+      "name": "pet.rename",
+      "summary": "Deprecated pre-rename name of ``companion.rename`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionRenameParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionSlugResult"
+        }
+      }
+    },
+    {
+      "name": "pet.scale",
+      "summary": "Deprecated pre-rename name of ``companion.scale`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionScaleParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionScaleResult"
+        }
+      }
+    },
+    {
+      "name": "pet.select",
+      "summary": "Deprecated pre-rename name of ``companion.select`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionSlugParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionSlugResult"
+        }
+      }
+    },
+    {
+      "name": "pet.thumb",
+      "summary": "Deprecated pre-rename name of ``companion.thumb`` (clients built before the companion rename).",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionThumbParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/CompanionThumbResult"
+        }
+      }
+    },
+    {
       "name": "ping",
       "summary": "Cheapest liveness probe; answered on the WS reader thread even while every agent is mid-turn.",
       "params": [
@@ -30498,6 +30768,65 @@
         "title": "PersistedTurn",
         "type": "object"
       },
+      "PetGalleryResult": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "active": {
+            "default": "",
+            "title": "Active",
+            "type": "string"
+          },
+          "pets": {
+            "items": {
+              "$ref": "#/components/schemas/CompanionGalleryEntry"
+            },
+            "title": "Pets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "PetGalleryResult",
+        "type": "object"
+      },
+      "PetHatchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "displayName": {
+            "title": "Displayname",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {},
+            "title": "Warnings",
+            "type": "array"
+          },
+          "pet": {
+            "$ref": "#/components/schemas/CompanionSpritePayload"
+          }
+        },
+        "required": [
+          "ok",
+          "slug",
+          "displayName",
+          "pet"
+        ],
+        "title": "PetHatchResult",
+        "type": "object"
+      },
       "PingParams": {
         "additionalProperties": false,
         "properties": {},
@@ -56333,6 +56662,42 @@
           "name": "payload",
           "schema": {
             "$ref": "#/components/schemas/PaneRevealPayload"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pet.changed",
+      "summary": "Deprecated pre-rename twin of ``companion.changed``, sent alongside it for clients built before the rename.",
+      "params": [
+        {
+          "name": "payload",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionChangedPayload"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pet.generate.progress",
+      "summary": "Deprecated pre-rename twin of ``companion.generate.progress``, sent alongside it for clients built before the rename.",
+      "params": [
+        {
+          "name": "payload",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionGenerateProgressPayload"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pet.hatch.progress",
+      "summary": "Deprecated pre-rename twin of ``companion.hatch.progress``, sent alongside it for clients built before the rename.",
+      "params": [
+        {
+          "name": "payload",
+          "schema": {
+            "$ref": "#/components/schemas/CompanionHatchProgressPayload"
           }
         }
       ]

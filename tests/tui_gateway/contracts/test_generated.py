@@ -39,6 +39,8 @@ def test_generated_files_are_current(gen):
 # names must come from CODE the gateway runs, never from the contract tables themselves.
 _EMIT_HELPERS = ("_emit", "_broadcast_global_event", "_voice_emit", "_companion_emit", "_emit_tool_lifecycle")
 _LITERAL_EMIT = re.compile(r"\b(?:{})\(\s*\"([a-z_][a-z0-9_.]*)\"".format("|".join(_EMIT_HELPERS)))
+# _companion_emit also sends each event under its pre-rename pet.* name (contracts/companions_legacy.py).
+_COMPANION_EMIT = re.compile(r"\b_companion_emit\(\s*\"([a-z_][a-z0-9_.]*)\"")
 _OWNER_EMIT = re.compile(r"\b_fd_emit\(\s*\w+,\s*\"([a-z_][a-z0-9_.]*)\"")  # methods_voice: (owner, event, payload)
 _REQUEST_HELPERS = ("server_requests\\.send", "server_requests\\.send_async", "_ask", "_read_block")
 _LITERAL_REQUEST = re.compile(r"\b(?:{})\(\s*\"([a-z_][a-z0-9_.]*)\"".format("|".join(_REQUEST_HELPERS)))
@@ -65,6 +67,8 @@ def _read(path: Path) -> str:
 
 
 def emitted_event_names() -> set[str]:
+    from tui_gateway.contracts.companions_legacy import legacy_name
+
     names: set[str] = set()
     for src in (REPO / current_path("tui_gateway")).glob("*.py"):
         text = _read(src)
@@ -72,10 +76,12 @@ def emitted_event_names() -> set[str]:
         names.update(_OWNER_EMIT.findall(text))
         names.update(_LITERAL_FRAME.findall(text))
         names.update(_SIDE_AGENT.findall(text))
+        names.update(legacy_name(name) for name in _COMPANION_EMIT.findall(text))
     from tui_gateway.agent_callbacks import _CHILD_DELTA_EVENTS
-    from tui_gateway.change_watcher import _CHANGE_WATCHES
+    from tui_gateway.change_watcher import _CHANGE_WATCHES, _LEGACY_WATCH_EVENTS
 
     names.update(_CHANGE_WATCHES)
+    names.update(_LEGACY_WATCH_EVENTS.values())
     names.update(_CHILD_DELTA_EVENTS.values())
     for src in (REPO / current_path("agent/subagents")).glob("*.py"):
         names.update(_SUBAGENT_RELAY.findall(_read(src)))

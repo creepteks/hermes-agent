@@ -5093,6 +5093,18 @@ export interface ListedProfileRoom {
   event?: RoomEvent | null
   profile: string
 }
+export interface PetHatchResult {
+  ok: boolean
+  slug: string
+  displayName: string
+  warnings?: unknown[]
+  pet: CompanionSpritePayload
+}
+export interface PetGalleryResult {
+  enabled: boolean
+  active?: string
+  pets?: CompanionGalleryEntry[]
+}
 export interface CanonicalShellExecParams {
   session_id: string
   command: string
@@ -7160,6 +7172,36 @@ export interface RpcMethods {
   'paste.collapse': { params: PasteCollapseParams; result: PasteCollapseResult }
   /** Render a PDF's pages to PNG and queue them as images for the next turn. */
   'pdf.attach': { params: PdfAttachParams; result: PdfAttachResult }
+  /** Deprecated pre-rename name of ``companion.cancel`` (clients built before the companion rename). */
+  'pet.cancel': { params: CompanionCancelParams; result: CompanionCancelResult }
+  /** Deprecated pre-rename name of ``companion.cells`` (clients built before the companion rename). */
+  'pet.cells': { params: CompanionCellsParams; result: CompanionCellsResult }
+  /** Deprecated pre-rename name of ``companion.disable`` (clients built before the companion rename). */
+  'pet.disable': { params: ProfileParams; result: OkResult }
+  /** Deprecated pre-rename name of ``companion.export`` (clients built before the companion rename). */
+  'pet.export': { params: CompanionSlugParams; result: CompanionExportResult }
+  /** Deprecated pre-rename name of ``companion.gallery`` (clients built before the companion rename). */
+  'pet.gallery': { params: CompanionGalleryParams; result: PetGalleryResult }
+  /** Deprecated pre-rename name of ``companion.generate`` (clients built before the companion rename). */
+  'pet.generate': { params: CompanionGenerateParams; result: CompanionGenerateResult }
+  /** Deprecated pre-rename name of ``companion.generate.status`` (clients built before the companion rename). */
+  'pet.generate.status': { params: ProfileParams; result: CompanionGenerateStatusResult }
+  /** Deprecated pre-rename name of ``companion.hatch`` (clients built before the companion rename). */
+  'pet.hatch': { params: CompanionHatchParams; result: PetHatchResult }
+  /** Deprecated pre-rename name of ``companion.info`` (clients built before the companion rename). */
+  'pet.info': { params: CompanionInfoParams; result: CompanionInfoResult }
+  /** Deprecated pre-rename name of ``companion.info.meta`` (clients built before the companion rename). */
+  'pet.info.meta': { params: ProfileParams; result: CompanionInfoMetaResult }
+  /** Deprecated pre-rename name of ``companion.remove`` (clients built before the companion rename). */
+  'pet.remove': { params: CompanionSlugParams; result: CompanionSlugResult }
+  /** Deprecated pre-rename name of ``companion.rename`` (clients built before the companion rename). */
+  'pet.rename': { params: CompanionRenameParams; result: CompanionSlugResult }
+  /** Deprecated pre-rename name of ``companion.scale`` (clients built before the companion rename). */
+  'pet.scale': { params: CompanionScaleParams; result: CompanionScaleResult }
+  /** Deprecated pre-rename name of ``companion.select`` (clients built before the companion rename). */
+  'pet.select': { params: CompanionSlugParams; result: CompanionSlugResult }
+  /** Deprecated pre-rename name of ``companion.thumb`` (clients built before the companion rename). */
+  'pet.thumb': { params: CompanionThumbParams; result: CompanionThumbResult }
   /** Cheapest liveness probe; answered on the WS reader thread even while every agent is mid-turn. */
   ping: { params: PingParams; result: PingResult }
   /** One curated plugin-catalog entry by name, from the backend's live catalog (cached, with the in-tree fallback and kill list); backs hermes://plugin/install?catalog= deep links. */
@@ -7563,6 +7605,21 @@ export const RPC_METHODS = [
   'onboarding.state',
   'paste.collapse',
   'pdf.attach',
+  'pet.cancel',
+  'pet.cells',
+  'pet.disable',
+  'pet.export',
+  'pet.gallery',
+  'pet.generate',
+  'pet.generate.status',
+  'pet.hatch',
+  'pet.info',
+  'pet.info.meta',
+  'pet.remove',
+  'pet.rename',
+  'pet.scale',
+  'pet.select',
+  'pet.thumb',
   'ping',
   'plugins.catalog.lookup',
   'plugins.list',
@@ -8023,6 +8080,12 @@ export interface BackendGatewayEventMap {
   'pairing.changed': ChangeSignalPayload
   /** Focus / reveal a named desktop pane. */
   'pane.reveal': PaneRevealPayload
+  /** Deprecated pre-rename twin of ``companion.changed``, sent alongside it for clients built before the rename. */
+  'pet.changed': CompanionChangedPayload
+  /** Deprecated pre-rename twin of ``companion.generate.progress``, sent alongside it for clients built before the rename. */
+  'pet.generate.progress': CompanionGenerateProgressPayload
+  /** Deprecated pre-rename twin of ``companion.hatch.progress``, sent alongside it for clients built before the rename. */
+  'pet.hatch.progress': CompanionHatchProgressPayload
   /** gateway_state.json moved; refetch platform status. */
   'platforms.changed': ChangeSignalPayload
   /** A plugin posted a card into the session (a note, no model turn). */
@@ -8150,6 +8213,9 @@ export const GATEWAY_EVENT_TYPES = [
   'onboarding.ended',
   'pairing.changed',
   'pane.reveal',
+  'pet.changed',
+  'pet.generate.progress',
+  'pet.hatch.progress',
   'platforms.changed',
   'plugin.card',
   'preview.close',

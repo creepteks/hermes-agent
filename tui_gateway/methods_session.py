@@ -169,9 +169,11 @@ def _companion_display_cfg() -> dict:
 
 
 def _companion_emit(event: str, payload: dict, what: str) -> None:
-    """Best-effort progress emit: a transport hiccup must never abort generation."""
+    """Best-effort progress emit (and its pre-rename ``pet.*`` twin): a transport hiccup must never abort generation."""
+    from tui_gateway.contracts.companions_legacy import legacy_name
     try:
         _emit(event, "", payload)
+        _emit(legacy_name(event), "", payload)
     except Exception as exc:
         logger.debug("%s emit failed: %s", what, exc)
 
@@ -196,8 +198,28 @@ def _companion_method(name: str, *, fail_open=None, slug: bool = False, scoped: 
                 if fail_open is not None:
                     return _ok(rid, fail_open(params) if callable(fail_open) else dict(fail_open))
                 return _err(rid, 5031, f"{name} failed: {exc}")
-        return method(name)(_profile_scoped(handler) if scoped else handler)
+
+        def legacy(rid, params: dict) -> dict:
+            return _legacy_companion_response(name, handler(rid, params))
+        for registered, body in ((name, handler), (_legacy_companion_name(name), legacy)):
+            method(registered)(_profile_scoped(body) if scoped else body)
+        return handler
     return deco
+
+
+def _legacy_companion_name(name: str) -> str:
+    """The pre-rename ``pet.*`` name every companion RPC is also served under (``contracts/companions_legacy.py``)."""
+    from tui_gateway.contracts.companions_legacy import legacy_name
+    return legacy_name(name)
+
+
+def _legacy_companion_response(name: str, response: dict) -> dict:
+    """``name``'s response with the result key the rename changed put back (``companions`` → ``pets``, ...)."""
+    from tui_gateway.contracts.companions_legacy import LEGACY_RESULT_KEYS
+    result = response.get("result")
+    if (keys := LEGACY_RESULT_KEYS.get(name)) and isinstance(result, dict) and keys[0] in result:
+        result[keys[1]] = result.pop(keys[0])
+    return response
 
 
 def _active_companion():
@@ -1574,6 +1596,7 @@ def _(rid, params: dict) -> dict:
     return _err(rid, 4004, err) if err else _ok(rid, {"ok": True, "scale": scale})
 
 
+@method("pet.cancel")  # the pre-rename name (contracts/companions_legacy.py)
 @method("companion.cancel")
 def _(rid, params: dict) -> dict:
     """Stop an in-flight generate/hatch by token (idempotent; off the pool so it lands mid-generation)."""

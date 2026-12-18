@@ -1026,6 +1026,12 @@ def _process_watch_event(event: str, interval: float, sig_fn, payload_fn, diff_f
         note_skills_changed()
     with contextlib.suppress(Exception):
         _broadcast_global_event(event, payload)
+        if (legacy := _LEGACY_WATCH_EVENTS.get(event)) is not None:
+            _broadcast_global_event(legacy, payload)
+
+
+#: Watched events also sent under their pre-rename name for clients built before it (contracts/companions_legacy.py).
+_LEGACY_WATCH_EVENTS = {"companion.changed": "pet.changed"}
 
 
 def _broadcast_watched_changes(now: float | None = None) -> None:

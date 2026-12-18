@@ -171,11 +171,12 @@ export function clearBotAttention(key: string) {
 
 /** The persisted record adds two keys the shared domain model deliberately
  *  omits: `chat`, the dead canonical-chat pointer that mergeServerMeta strips
- *  on sight, and `companion`, the extracted companion icon that stays local and is never
+ *  on sight, and `pet`, the extracted companion icon (its stored key keeps the pre-rename name)
+ *  that stays local and is never
  *  sent to the server. */
 interface StoredBotMeta extends BotMeta {
   chat?: unknown
-  companion?: unknown
+  pet?: unknown
 }
 
 /** Appearance records keyed by meta key — `connectionId::profile`, or the bare
@@ -389,7 +390,7 @@ async function persistBotMetaPatch(
     }
 
     const { chat: _chat, ...base } = server.meta
-    const { image: _image, companion: _companion, ...fields } = rebase ? rebase(server.meta) : patch
+    const { image: _image, pet: _pet, ...fields } = rebase ? rebase(server.meta) : patch
 
     const params: Record<string, unknown> = {
       name,

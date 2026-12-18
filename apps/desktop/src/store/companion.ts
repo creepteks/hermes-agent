@@ -252,7 +252,8 @@ function deriveLiveCompanionState(activity: CompanionActivity, busy: boolean): C
  * idle. Pure desktop-client behavior (no agent/config dependency), so it lives
  * in localStorage like the companion's drag position — per-device, not per-profile.
  */
-const ROAM_KEY = 'hermes.desktop.companion-roam.v1'
+// The `pet` in the stored key predates the companion rename; renaming it would reset every user's saved value.
+const ROAM_KEY = 'hermes.desktop.pet-roam.v1'
 export const $companionRoam = atom<boolean>(storedBoolean(ROAM_KEY, false))
 
 export const setCompanionRoam = (on: boolean) => {

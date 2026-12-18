@@ -1155,7 +1155,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
           {
             icon: PawPrint,
             id: 'appearance-companions',
-            keywords: ['companion', 'petdex', 'mascot', 'companions', '/companion', 'paw'],
+            keywords: ['companion', 'petdex', 'mascot', 'companions', '/companion', 'paw', 'pet', '/pet'],
             label: cc.companions.title,
             to: 'companions'
           },

@@ -9,7 +9,8 @@ import { storedString } from '@/lib/storage'
 
 // v2: positions are now top/left anchored (v1 stored bottom-anchored values,
 // which dragged inverted). Bumping the key discards stale v1 coordinates.
-export const COMPANION_POSITION_KEY = 'hermes.desktop.companion-position.v2'
+// The `pet` in the stored key predates the companion rename; renaming it would reset every user's saved value.
+export const COMPANION_POSITION_KEY = 'hermes.desktop.pet-position.v2'
 
 // Stand-in companion size for the pre-load clamp (real size flows in with `info`).
 export const NOMINAL_COMPANION_PX = 96

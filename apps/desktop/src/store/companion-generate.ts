@@ -108,8 +108,9 @@ export interface CompanionGenProvider {
   default: boolean
 }
 
-const PROVIDER_KEY = 'hermes.desktop.companiongen.provider'
-const REMIX_CONFIRMED_KEY = 'hermes.desktop.companiongen.remixConfirmed'
+// The `pet` in the stored key predates the companion rename; renaming it would reset every user's saved value.
+const PROVIDER_KEY = 'hermes.desktop.petgen.provider'
+const REMIX_CONFIRMED_KEY = 'hermes.desktop.petgen.remixConfirmed'
 
 /** Reference-capable providers available to pick (from `companion.generate.status`). */
 export const $companionGenProviders = atom<CompanionGenProvider[]>([])

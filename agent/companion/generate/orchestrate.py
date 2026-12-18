@@ -284,3 +284,7 @@ def hatch_companion(
     logger.info("companion hatch %r: saving companion", slug)
     companion = store.register_local_companion(sheet, slug=slug, display_name=display_name or slug, description=description)
     return HatchResult(companion.slug, companion.display_name, companion.spritesheet, validation["filled_states"], validation)
+
+
+# Pre-rename names: pinned catalog plugins import agent.pet.* (hermes_agent/compat/moves.py), which resolves here.
+hatch_pet = hatch_companion

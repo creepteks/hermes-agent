@@ -9,6 +9,7 @@ atlas composition/validation, testable without any API calls).
 from __future__ import annotations
 
 from agent.companion.generate.imagegen import GenerationError
-from agent.companion.generate.orchestrate import HatchResult, generate_base_drafts, hatch_companion
+from agent.companion.generate.orchestrate import HatchResult, generate_base_drafts, hatch_companion, hatch_pet
 
-__all__ = ["GenerationError", "HatchResult", "generate_base_drafts", "hatch_companion"]
+__all__ = ["GenerationError", "HatchResult", "generate_base_drafts", "hatch_companion",
+           "hatch_pet"]  # pre-rename name, kept for agent.pet importers

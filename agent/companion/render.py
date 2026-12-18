@@ -182,3 +182,7 @@ def build_renderer(
 ) -> CompanionRenderer:
     """Resolve the mode from config+env, then construct a :class:`CompanionRenderer`."""
     return CompanionRenderer(spritesheet, mode=resolve_mode(configured_mode, stream=stream), scale=scale, unicode_cols=unicode_cols)
+
+
+# Pre-rename names: pinned catalog plugins import agent.pet.* (hermes_agent/compat/moves.py), which resolves here.
+PetRenderer = CompanionRenderer

@@ -399,7 +399,7 @@ Some internal modules moved to the package that owns their work. Pinned catalog 
 
 | Old module | Module now |
 |---|---|
-| `agent.pet` and its submodules | `agent.companion` |
+| `agent.pet` and its submodules | `agent.companion`, which still defines every pre-rename name (`PetState`, `derive_pet_state`, `PetRenderer`, `hatch_pet`, and `store.installed_pets`, `load_pet`, `resolve_active_pet`, `install_pet`, `register_local_pet`, `export_pet`, `remove_pet`, `rename_pet`, `pets_dir`, `PetStoreError`, `InstalledPet`) |
 | `tools.ansi_strip` | `utils.text` |
 | `tools.approval_detection` | `approval.detection.patterns` |
 | `tools.approval_floors` | `approval.floors` |

@@ -99,3 +99,7 @@ def state_row_index(state: CompanionState | str, row_count: int | None = None) -
     """Return the spritesheet row index for *state* (clamped, never raises)."""
     rows = state_rows_for_grid(row_count)
     return next((rows.index(name) for name in state_aliases_for(state) if name in rows), 0)  # 0 = idle row
+
+
+# Pre-rename names: pinned catalog plugins import agent.pet.* (hermes_agent/compat/moves.py), which resolves here.
+PetState = CompanionState

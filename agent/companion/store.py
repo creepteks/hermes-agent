@@ -205,10 +205,6 @@ def register_local_companion(spritesheet, *, slug: str, display_name: str = "", 
     return companion
 
 
-# Old name: the syrinx catalog pin imports it through the ``agent.pet`` move in hermes_agent/compat/moves.py.
-register_local_pet = register_local_companion
-
-
 def export_companion(slug: str) -> tuple[str, bytes]:
     """Zip an installed companion's folder → ``(filename, bytes)``; dotfiles (thumbs, backups) skipped."""
     root = companions_dir()
@@ -347,3 +343,18 @@ def _download(url: str, dest: Path, *, timeout: float) -> None:
             tmp.replace(dest)
     except Exception as exc:
         raise CompanionStoreError(f"download failed for {url}: {exc}") from exc
+
+
+# Pre-rename names: pinned catalog plugins import agent.pet.* (hermes_agent/compat/moves.py), which resolves here.
+# The hermes-pets-all and syrinx pins call these through ``from agent.pet import store``.
+PetStoreError = CompanionStoreError
+InstalledPet = InstalledCompanion
+pets_dir = companions_dir
+load_pet = load_companion
+installed_pets = installed_companions
+resolve_active_pet = resolve_active_companion
+install_pet = install_companion
+register_local_pet = register_local_companion
+export_pet = export_companion
+remove_pet = remove_companion
+rename_pet = rename_companion

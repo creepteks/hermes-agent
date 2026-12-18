@@ -55,3 +55,7 @@ def derive_companion_state(
         (busy, CompanionState.RUN),
     )
     return next((state for flag, state in ranked if flag), CompanionState.IDLE)
+
+
+# Pre-rename names: pinned catalog plugins import agent.pet.* (hermes_agent/compat/moves.py), which resolves here.
+derive_pet_state = derive_companion_state

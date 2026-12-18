@@ -1089,6 +1089,24 @@ def _migrate_to_59(config: dict[str, Any], results: dict[str, Any], quiet: bool)
             "which OpenAI deprecated). Set voice.gpt_live.model: gpt-live-1 to pin the old model.")
 
 
+def _migrate_to_60(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
+    # 59 → 60: the pet mascot became the companion: display.pet moves to display.companion. A key the
+    # user already set under display.companion wins; display.pet goes either way (nothing reads it).
+    display = _dict_at(config, "display")
+    if "pet" not in display:
+        return
+    legacy = display.pop("pet")
+    if isinstance(legacy, dict) and legacy:
+        current = display.get("companion")
+        companion: dict[str, Any] = current if isinstance(current, dict) else {}
+        for key, value in legacy.items():
+            companion.setdefault(key, value)
+        display["companion"] = companion
+    config["display"] = display
+    _record(results, quiet, "display.pet → display.companion",
+            "  ✓ Moved display.pet to display.companion (the pet mascot is now called a companion)")
+
+
 MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], None]], ...] = (
     (12, _migrate_to_12),
     (13, _migrate_to_13),
@@ -1251,6 +1269,8 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
     (58, _migrate_to_58),
     # 58 → 59: a saved deprecated GPT-Live default model follows gpt-live-1.1 (see _migrate_to_59).
     (59, _migrate_to_59),
+    # 59 → 60: display.pet → display.companion (see _migrate_to_60).
+    (60, _migrate_to_60),
 )
 
 #: Steps triggered by a legacy key or identifier (a renamed or retired key, a removed plugin or
@@ -1264,7 +1284,8 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
 #: provenance the config stamp says nothing about. v56 is in: a retired model id is dead whoever
 #: wrote it. v58 is in: an unset voice_chat_mode in an existing file was chained voice, and keeping
 #: it is the side that never starts billing a live engine (fresh installs are stamped 58 already).
-LEGACY_KEY_STEPS = frozenset({12, 14, 16, 17, 29, 33, 38, 39, 42, 43, 46, 50, 51, 52, 56, 58})
+#: v60 is in: display.pet is a renamed key nothing reads any more.
+LEGACY_KEY_STEPS = frozenset({12, 14, 16, 17, 29, 33, 38, 39, 42, 43, 46, 50, 51, 52, 56, 58, 60})
 
 #: Legacy-key steps that run on every migration pass whatever the stamp says, because a stamp at
 #: or past their version does not prove they ran: unreleased builds of the gateway-runtime branch

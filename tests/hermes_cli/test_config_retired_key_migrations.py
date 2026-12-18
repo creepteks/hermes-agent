@@ -93,7 +93,7 @@ _TRIGGER_EVERYTHING = {
     "custom_providers": [{"name": "a", "base_url": "http://h/v1"}, {"name": "b", "base_url": "http://i/v1"}],
     "stt": {"model": "base"},
     "display": {"tool_progress_overrides": {"telegram": "off"}, "personality": "pirate",
-                "background_process_notifications": "all"},
+                "background_process_notifications": "all", "pet": {"enabled": True, "slug": "alpha"}},
     "compression": {"summary_model": "m", "threshold_tokens": 256000},
     "plugins": {"enabled": ["observability/nemo_relay"]},
     "memory": {"write_mode": "approve"}, "skills": {"write_mode": "off"}, "model_catalog": {"ttl_hours": 24},

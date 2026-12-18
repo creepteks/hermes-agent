@@ -960,10 +960,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "fields": [],
         },
         # Petdex animated mascot (github.com/crafter-station/petdex): cosmetic sprite across
-        # CLI/TUI/desktop, managed with `hermes companions`. No effect on prompt caching.
+        # CLI/TUI/desktop, managed with `hermes companions`. No effect on prompt caching. Was
+        # `display.pet` before the rename (config v60 moves it).
         "companion": {
             "enabled": False,
-            "slug": "",   # active companion slug in get_hermes_home()/companions/; empty → first installed
+            "slug": "",   # active companion slug in get_hermes_home()/pets/; empty → first installed
             # auto (detect kitty/iTerm2/sixel, else unicode half-blocks) | kitty | iterm | sixel |
             # unicode | off
             "render_mode": "auto",
@@ -2652,7 +2653,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         # Extra ports detection probes for an external llama-server (besides 8080).
         "detect_ports": [],
     },
-    "_config_version": 59,  # Config schema version - bump this when adding new required fields
+    "_config_version": 60,  # Config schema version - bump this when adding new required fields
 }
 
 

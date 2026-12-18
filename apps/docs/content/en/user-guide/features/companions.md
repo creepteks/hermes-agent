@@ -229,6 +229,22 @@ Common gotchas:
 - The petdex npm CLI installs to `~/.codex/pets`; Hermes uses its own
   agent-scoped `<HERMES_HOME>/pets/` instead — install through `hermes companions`.
 
+## Formerly "pets"
+
+Companions used to be called pets. Upgrading needs no action:
+
+- `/pet` and `hermes pets` still work as aliases of `/companion` and
+  `hermes companions`; `/generate-pet` points you at `/companion hatch`.
+- A `display.pet` block in `config.yaml` is moved to `display.companion` on the
+  next config migration (config version 60).
+- Installed companions stay in `<HERMES_HOME>/pets/<slug>/pet.json`, the
+  `HERMES_PET_IMAGE_PROVIDER` / `HERMES_PET_REFERENCE_MAX_BYTES` variables keep
+  their names, and the desktop app keeps your saved position, roaming and pop-out
+  settings.
+- Plugins that import `agent.pet` or use the desktop `ctx.pet` keep working, and
+  the gateway still answers the `pet.*` RPCs and emits `pet.*` events alongside
+  the `companion.*` ones.
+
 ## See also
 
 - The [`hermes-agent` skill](../skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md)

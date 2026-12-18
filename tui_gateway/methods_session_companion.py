@@ -6,12 +6,19 @@ the parent's ``register()`` installs this module. Every handler is also served u
 name (``contracts/companions_legacy.py``).
 """
 
+import logging
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+
+from utils import is_truthy_value
 
 from .method_ctx import HandlerRegistry, bind_module
 
 if TYPE_CHECKING:  # server.py helpers the bodies below reach once rebound onto its globals
+    def _ok(rid: Any, result: dict) -> dict: ...
+    def _err(rid: Any, code: int, msg: str, data: Any = None) -> dict: ...
+    def _str_param(params: dict, key: str, default: str = "") -> str: ...  # methods_session.py
+    def _int_param(params: dict, key: str, default: int) -> int: ...  # methods_session.py
     def _emit(event: str, sid: str, payload: dict | None = None) -> Any: ...  # bool; callbacks here ignore it
     def _companion_active_selection() -> tuple[bool, Any, float]: ...
     def _companion_cancel_arm(token: str) -> None: ...
@@ -25,6 +32,8 @@ if TYPE_CHECKING:  # server.py helpers the bodies below reach once rebound onto 
     def _companion_reference_images_from_data_url(ref_raw: str, stage: Path) -> list: ...
     def _companion_sheet_revision(path: Path) -> str: ...
     def _companion_sprite_payload(companion: Any, *, scale: float) -> dict: ...
+
+logger = logging.getLogger(__name__)  # bind_module skips it (plumbing); rebound bodies log through server's
 
 _registry = HandlerRegistry()
 method = _registry.method

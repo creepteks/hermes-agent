@@ -16,7 +16,7 @@ from agent.i18n import t
 from agent import terminal_image
 from agent.companion import render as companion_render
 from hermes_cli.banner import _format_context_length
-from typing import Any, Dict, Optional
+from typing import TYPE_CHECKING, Any, Dict, Optional
 
 _SB = "class:status-bar"
 _DIM = "class:status-bar-dim"
@@ -43,6 +43,23 @@ def _finite(v):
 class CLIStatusBarMixin:
     """Status bar, spinner, turn-summary, companion pane, and prompt-stash rendering for the
     interactive CLI."""
+
+    if TYPE_CHECKING:
+        # Mixin: these live on HermesCLI (cli.py, cli_init_mixin) and sibling mixins; declared so ty checks this file alone.
+        _COMPANION_CFG_INTERVAL: float
+        _COMPANION_FRAME_INTERVAL: float
+        _approval_state: Any
+        _clarify_state: Any
+        _companion_frames_cache: dict
+        _companion_kitty_cache: dict
+        _companion_lock: threading.Lock
+        _companion_reasoning: bool
+        _companion_turn_error: bool
+        _secret_state: Any
+        _sudo_state: Any
+        agent: Any
+
+        def _mark_terminal_io_broken(self, reason: str = "") -> None: ...
 
     def _status_bar_context_style(self, percent_used: Optional[int]) -> str:
         if percent_used is None:

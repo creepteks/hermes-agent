@@ -959,9 +959,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "status_bar": {
             "fields": [],
         },
-        # Petdex animated mascot (github.com/crafter-station/petdex): cosmetic sprite across
-        # CLI/TUI/desktop, managed with `hermes companions`. No effect on prompt caching. Was
-        # `display.pet` before the rename (config v60 moves it).
+        # Petdex animated mascot (github.com/crafter-station/petdex), `display.pet` before v60: cosmetic
+        # sprite across CLI/TUI/desktop, managed with `hermes companions`. No effect on prompt caching.
         "companion": {
             "enabled": False,
             "slug": "",   # active companion slug in get_hermes_home()/pets/; empty → first installed

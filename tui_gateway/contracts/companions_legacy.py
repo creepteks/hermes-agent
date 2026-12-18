@@ -13,7 +13,7 @@ from __future__ import annotations
 from pydantic import Field
 
 from . import billing_delegation_companions, projects_companions
-from . import events  # noqa: F401 -- declares the companion events the loop below copies
+from . import events  # declares the companion events the loop below copies
 from .base import JsonValue, Result
 from .registry import EVENTS, METHODS, event, method
 

@@ -14,5 +14,6 @@ effect on prompt caching.
 from agent.companion.constants import DEFAULT_SCALE, FRAME_H, FRAME_W, FRAMES_PER_STATE, LOOP_MS, STATE_ROWS, CompanionState, PetState
 from agent.companion.state import derive_companion_state, derive_pet_state
 
-__all__ = ["DEFAULT_SCALE", "FRAMES_PER_STATE", "FRAME_H", "FRAME_W", "LOOP_MS", "STATE_ROWS", "CompanionState", "derive_companion_state",
-           "PetState", "derive_pet_state"]  # pre-rename names, kept for agent.pet importers
+# PetState / derive_pet_state: pre-rename names, kept for agent.pet importers.
+__all__ = ["DEFAULT_SCALE", "FRAMES_PER_STATE", "FRAME_H", "FRAME_W", "LOOP_MS", "STATE_ROWS", "CompanionState", "PetState",
+           "derive_companion_state", "derive_pet_state"]

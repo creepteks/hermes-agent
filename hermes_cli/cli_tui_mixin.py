@@ -43,7 +43,7 @@ from prompt_toolkit.layout.processors import (
     Transformation)
 from prompt_toolkit.styles import Style as PTStyle
 from prompt_toolkit.widgets import TextArea
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 from hermes_cli import cli_enter_burst as _enter_burst
 from hermes_cli.cli_enter_burst import RAPID_INPUT_ENTER_WINDOW_S as _RAPID_INPUT_ENTER_WINDOW_S
@@ -100,6 +100,11 @@ def _term_rows() -> int:
 
 class CLITuiMixin:
     """prompt_toolkit TUI construction, key-binding handlers, and overlay display fragments."""
+
+    if TYPE_CHECKING:
+        # Mixin: the companion pane lives in CLIStatusBarMixin; declared so ty checks this file alone.
+        def _companion_fragments(self): ...
+        def _companion_widget_height(self) -> int: ...
 
     def _tui_input_rule_height(self, position: str, width: Optional[int] = None) -> int:
         """Visible height for the top/bottom input separator rules."""

@@ -10,6 +10,7 @@ import shutil
 import sys
 import threading
 import time
+from typing import TYPE_CHECKING
 
 from agent.i18n import t
 from hermes_cli.cli_render import (
@@ -78,6 +79,11 @@ def _write_terminal_sequence(app, seq: str) -> None:
 
 class CLITerminalMixin:
     """Terminal repaint/resize recovery, input-mode healing, and clipboard helpers for the interactive CLI"""
+
+    if TYPE_CHECKING:
+        # Mixin: the companion pane lives in CLIStatusBarMixin; declared so ty checks this file alone.
+        def _companion_queue_kitty_frame(self, state: str | None = None) -> None: ...
+        def _companion_stop_anim(self) -> None: ...
 
     def _mark_terminal_io_broken(self, reason: str = "") -> None:
         """Stop UI paints after the PTY/stdout becomes unusable (#81521)."""

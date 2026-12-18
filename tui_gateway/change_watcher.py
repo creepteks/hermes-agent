@@ -13,7 +13,7 @@ import sys
 import threading
 import time
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from .change_notice_log import ChangeNoticeLog
 from .method_ctx import HandlerRegistry, bind_module
@@ -25,6 +25,8 @@ if TYPE_CHECKING:
     def _launch_home() -> Path: ...
     def _event_frame(event_type: str, session_id: str, payload: dict) -> dict: ...
     def _broadcast_global_event(event_type: str, payload: dict, *, skip: set | None = None) -> None: ...
+    def _companion_active_selection() -> tuple[bool, Any, float]: ...
+    def _companion_sheet_revision(path: Path) -> str: ...
 
 _registry = HandlerRegistry()
 _change_notice_log = ChangeNoticeLog()

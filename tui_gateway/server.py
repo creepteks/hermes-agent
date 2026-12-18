@@ -1742,9 +1742,9 @@ _companion_cancel_lock = threading.Lock()
 _companion_cancelled: set[str] = set()
 _COMPANION_REFERENCE_MIME_EXT = {"png": "png", "jpeg": "jpg", "jpg": "jpg", "webp": "webp", "gif": "gif"}
 try:
-    _COMPANION_REFERENCE_MAX_BYTES = max(1, int(os.environ.get("HERMES_PET_REFERENCE_MAX_BYTES") or str(16 * 1024 * 1024)))
+    _PET_REFERENCE_MAX_BYTES = max(1, int(os.environ.get("HERMES_PET_REFERENCE_MAX_BYTES") or str(16 * 1024 * 1024)))
 except (TypeError, ValueError):
-    _COMPANION_REFERENCE_MAX_BYTES = 16 * 1024 * 1024
+    _PET_REFERENCE_MAX_BYTES = 16 * 1024 * 1024
 
 
 def _companion_reference_images_from_data_url(ref_raw: str, stage) -> list:
@@ -1757,13 +1757,13 @@ def _companion_reference_images_from_data_url(ref_raw: str, stage) -> list:
     if (ext := _COMPANION_REFERENCE_MIME_EXT.get(match.group(1).lower())) is None:
         raise ValueError("unsupported reference image type")
     payload = "".join(match.group(2).split())
-    if (len(payload) * 3) // 4 > _COMPANION_REFERENCE_MAX_BYTES:
+    if (len(payload) * 3) // 4 > _PET_REFERENCE_MAX_BYTES:
         raise ValueError("reference image too large")
     try:
         raw = base64.b64decode(payload, validate=True)
     except (binascii.Error, ValueError) as exc:
         raise ValueError("invalid reference image data") from exc
-    if len(raw) > _COMPANION_REFERENCE_MAX_BYTES:
+    if len(raw) > _PET_REFERENCE_MAX_BYTES:
         raise ValueError("reference image too large")
     (ref_path := stage / f"reference.{ext}").write_bytes(raw)
     return [ref_path]

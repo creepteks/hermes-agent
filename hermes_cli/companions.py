@@ -294,14 +294,14 @@ def _set_enabled(enabled: bool) -> None:
     _update_companion_config(enabled=enabled)
 
 
-def set_companion_scale(value: float | str) -> tuple[float, str | None]:
+def set_companion_scale(value: object) -> tuple[float, str | None]:
     """Set ``display.companion.scale`` (clamped). Returns ``(applied, error)``; *error* is set (and
     nothing written) only when *value* isn't a number. Single write path behind ``/companion scale``
     and the desktop slider."""
     from agent.companion.constants import clamp_scale
 
     try:
-        scale = clamp_scale(float(value))
+        scale = clamp_scale(float(str(value)))  # any JSON value: a non-number is the error below
     except (TypeError, ValueError):
         return 0.0, f"not a number: {value!r} — try a value like 0.5"
 

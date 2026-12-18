@@ -13,6 +13,8 @@ import shutil
 import sys
 import threading
 import time
+from typing import TYPE_CHECKING
+
 from agent.i18n import t
 from agent.interrupt_compat import request_hard_interrupt
 from agent import terminal_image
@@ -27,6 +29,11 @@ logger = logging.getLogger("cli")
 
 class CLITuiRuntimeMixin:
     """Classic-TUI run loop phases: input processing, after-turn bookkeeping, startup banner/prewarm/maintenance, prompt_toolkit application build, signal handlers and shutdown."""
+
+    if TYPE_CHECKING:
+        # Mixin: the companion pane lives in CLIStatusBarMixin; declared so ty checks this file alone.
+        def _companion_react_turn_end(self) -> None: ...
+        def _companion_stop_anim(self) -> None: ...
 
     def _tui_process_loop(self):
         """REPL worker thread: drain ``_pending_input``, run idle housekeeping, dispatch each input."""

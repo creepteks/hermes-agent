@@ -173,6 +173,9 @@ export interface PluginContext {
    *  plugin and cleared when it unloads. Feature-detect on older hosts:
    *  `ctx.companion?.say(...)`. */
   companion: PluginCompanion
+  /** @deprecated The pre-rename name of `companion` (the same object), kept for plugins built
+   *  before the pet → companion rename (Syrinx reads `ctx.pet`). Use `ctx.companion`. */
+  pet: PluginCompanion
   /** Run a built-in app action (toggle the browser panel, open Settings,
    *  focus the composer, …) through the same handler its keyboard shortcut
    *  and palette entry use, so rebinding or unbinding the shortcut changes
@@ -393,6 +396,8 @@ export function createPluginContext(
     return dispose
   }
 
+  const companion = createPluginCompanion(pluginId, track)
+
   return {
     source,
     register: c => track(registry.register(scope(c))),
@@ -405,7 +410,8 @@ export function createPluginContext(
     rest: <T>(path: string, opts?: PluginRestOptions) => pluginRest<T>(pluginId, path, opts),
     socket: (path, onMessage) => track(pluginSocket(pluginId, path, onMessage)),
     os: createPluginOs(pluginId),
-    companion: createPluginCompanion(pluginId, track),
+    companion,
+    pet: companion,
     runAction: id => runPluginAppAction(pluginId, id),
     listActions: listPluginAppActions,
     preview: createPluginPreview(pluginId, capabilities),

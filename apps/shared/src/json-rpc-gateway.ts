@@ -1,3 +1,4 @@
+import { fromLegacyCompanionEvent, fromLegacyCompanionResult, legacyCompanionMethod } from './companion-legacy-wire.js'
 import type { CanonicalClientIdentity } from './gateway-contract.generated.js'
 import type { GatewayEvent, GatewayEventName } from './gateway-events.js'
 import {
@@ -5,6 +6,8 @@ import {
   DEFAULT_HEARTBEAT_INTERVAL_MS,
   type GatewayRequestId,
   type HelloHandshakeResult,
+  JSON_RPC_METHOD_NOT_FOUND,
+  JsonRpcGatewayError,
   JsonRpcRequestChannel,
   type JsonRpcRequestChannelOptions,
   type JsonRpcTransport,
@@ -260,6 +263,11 @@ export class JsonRpcGatewayClient {
   /** Bounds the wait for the ready frame on a generation armed for the fold. */
   private deferredReplayTimer: ReturnType<typeof setTimeout> | null = null
   private readonly stateHandlers = new Set<(state: ConnectionState) => void>()
+  /**
+   * This socket's backend predates the pet → companion rename: it refused a `companion.*` call with
+   * `-32601` and answered its `pet.*` twin (`companion-legacy-wire.ts`). Reset on every new socket.
+   */
+  private legacyCompanionWire = false
   private readonly options: Required<
     Omit<GatewayClientOptions, 'onRequestHandlerError' | 'onUncorrelatedError' | 'onUnhandledRequest' | 'socketFactory'>
   > &
@@ -419,6 +427,7 @@ export class JsonRpcGatewayClient {
 
     const transport = socketTransport(socket)
     this.socket = socket
+    this.legacyCompanionWire = false
     this.channel.stopHeartbeat()
 
     socket.addEventListener('message', message => {
@@ -633,13 +642,35 @@ export class JsonRpcGatewayClient {
       return Promise.reject(new Error(this.options.notConnectedErrorMessage))
     }
 
-    return this.channel.request<T>(
-      method,
-      params,
-      timeoutMs,
-      signal,
-      () => new Error(this.options.notConnectedErrorMessage)
-    )
+    const send = (wireMethod: string) =>
+      this.channel.request<T>(
+        wireMethod,
+        params,
+        timeoutMs,
+        signal,
+        () => new Error(this.options.notConnectedErrorMessage)
+      )
+
+    const legacy = legacyCompanionMethod(method)
+
+    if (!legacy) {
+      return send(method)
+    }
+
+    if (this.legacyCompanionWire) {
+      return send(legacy).then(result => fromLegacyCompanionResult(method, result))
+    }
+
+    return send(method).catch(async (error: unknown) => {
+      if (!(error instanceof JsonRpcGatewayError && error.code === JSON_RPC_METHOD_NOT_FOUND)) {
+        throw error
+      }
+
+      const result = await send(legacy)
+      this.legacyCompanionWire = true
+
+      return fromLegacyCompanionResult(method, result)
+    })
   }
 
   private handleEvent(event: GatewayEvent): void {
@@ -1233,6 +1264,12 @@ export class JsonRpcGatewayClient {
   }
 
   private dispatchEvent(event: GatewayEvent): void {
+    const renamed = this.legacyCompanionWire ? fromLegacyCompanionEvent(event.type) : null
+
+    if (renamed) {
+      event = { ...event, type: renamed } as GatewayEvent
+    }
+
     // Tag the frame with the process epoch this socket adopted so a consumer
     // holding several sockets to one backend can recognise the same event
     // arriving on each of them; the epoch is per process, not per socket.

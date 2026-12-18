@@ -84,6 +84,16 @@ describe('ctx.companion — plugin lines in the core companion bubble', () => {
     expect(ctx.companion.visible.get()).toBe(true)
   })
 
+  it('serves a plugin built before the rename through ctx.pet', () => {
+    const { ctx, id } = plugin('Syrinx')
+    mountCompanion()
+
+    act(() => void ctx.pet.say('argus is watching'))
+
+    expect(screen.getByText('argus is watching')).toBeTruthy()
+    expect(bubble()?.getAttribute('data-companion-plugin')).toBe(id)
+  })
+
   it('clears the line when its TTL runs out (default 6 s, clamped)', () => {
     const { ctx } = plugin()
     mountCompanion()

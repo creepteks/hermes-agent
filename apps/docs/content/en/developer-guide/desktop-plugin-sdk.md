@@ -1937,7 +1937,9 @@ with the backend's files, go through your plugin's `ctx.rest` routes.
 The core companion (the petdex mascot, in-window or popped out into its own OS
 window) has a speech bubble. `ctx.companion` lets a plugin put a short line in it,
 so you never have to find the companion in the app DOM or float your own overlay
-over it:
+over it. It was `ctx.pet` before the pet → companion rename; `ctx.pet`
+is still the same object (and `PluginPet`, `PetSayOptions`, `PetMessageTone` the same types) for
+plugins built against the old name, but new code should use `ctx.companion`:
 
 ```ts
 register(ctx) {

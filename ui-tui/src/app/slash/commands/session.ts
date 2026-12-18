@@ -455,6 +455,7 @@ export const sessionCommands: SlashCommand[] = [
   },
 
   {
+    aliases: ['pet'],
     forwardsBare: true,
     help: 'toggle / adopt / resize an animated companion',
     localArgs: ['list'],

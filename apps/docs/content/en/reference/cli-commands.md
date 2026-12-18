@@ -100,7 +100,7 @@ The install also ships `hermes-agent`, a minimal runner that sends one query and
 | `hermes portal` | Nous Portal status, subscription link, and Tool Gateway routing. See [Tool Gateway](../user-guide/features/tool-gateway.mdx). |
 | `hermes tools` | Configure enabled tools per platform. |
 | `hermes computer-use` | Install or check the Computer Use (cua-driver) backend (macOS/Windows/Linux). |
-| `hermes companions` | Browse, install, and select [petdex](../user-guide/features/companions.md) animated companions shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. |
+| `hermes companions` | Browse, install, and select [petdex](../user-guide/features/companions.md) animated companions shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. Alias: `hermes pets`. |
 | `hermes clipboard image` | Write this machine's clipboard image to a file (`--json` for scripts). Device-local: no gateway, no session store. |
 | `hermes sessions` | Browse, export, prune, rename, and delete sessions. |
 | `hermes insights` | Show token/cost/activity analytics. |
@@ -1893,6 +1893,8 @@ hermes companions <list|install|select|show|off|scale|remove|doctor>
 ```
 
 [Petdex](https://github.com/crafter-station/petdex) is a public gallery of animated sprite companions for coding agents. Install one and Hermes shows it reacting to agent activity across the CLI, TUI, and desktop app.
+
+`hermes pets` is an alias (the command's name before companions were renamed).
 
 | Subcommand | Description |
 |------------|-------------|

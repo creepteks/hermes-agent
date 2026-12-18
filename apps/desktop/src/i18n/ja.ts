@@ -750,7 +750,7 @@ export const jaOverrides = {
       companion: {
         title: 'ペット',
         intro:
-          'アプリ上に浮かぶ companiondex のアニメーションマスコットを採用しましょう。ツール実行中は走り、成功すると喜び、エラーでしょんぼりと、Hermes の状態に反応します。',
+          'アプリ上に浮かぶ petdex のアニメーションマスコットを採用しましょう。ツール実行中は走り、成功すると喜び、エラーでしょんぼりと、Hermes の状態に反応します。',
         restartHint:
           'ペット機能には再起動が必要です。この機能が追加される前に起動したアプリが動作中です。Hermes を終了して再度開き、このページに戻ってください。',
         scaleTitle: 'サイズ',
@@ -760,7 +760,7 @@ export const jaOverrides = {
         chooseTitle: 'ペットを選ぶ',
         chooseDesc: '選ぶと（必要に応じて）インストールされ、アクティブになります。',
         searchPlaceholder: 'ペットを検索…',
-        unreachable: 'companiondex ギャラリーに接続できませんでした。接続を確認してこのページを開き直してください。',
+        unreachable: 'petdex ギャラリーに接続できませんでした。接続を確認してこのページを開き直してください。',
         noMatch: query => `「${query}」に一致するペットがありません。`,
         installedTag: 'インストール済み',
         generatedTag: '生成',
@@ -1736,8 +1736,8 @@ export const jaOverrides = {
     companions: {
       title: 'ペット',
       placeholder: 'ペットを検索…',
-      loading: 'companiondex ギャラリーを読み込み中…',
-      error: 'companiondex ギャラリーに接続できません。',
+      loading: 'petdex ギャラリーを読み込み中…',
+      error: 'petdex ギャラリーに接続できません。',
       staleBackend: 'ペット機能を使うには Hermes を再起動してください。',
       empty: '一致するペットがありません。',
       turnOff: 'オフ',
@@ -2794,7 +2794,7 @@ export const jaOverrides = {
       '/tools': 'エージェントが使えるツールを切り替え',
       '/memory': '保留中のメモリ書き込みを確認し、承認を切り替え',
       '/bundles': 'スキルバンドルを一覧表示',
-      '/companion': 'companiondex マスコットを切り替え',
+      '/companion': 'petdex マスコットを切り替え',
       '/hatch': '新しいペットを生成',
       '/learn': 'ディレクトリ、URL、会話、メモから再利用可能なスキルを学ぶ',
       '/init': 'リポジトリを調べて AGENTS.md の指示を作成または更新',

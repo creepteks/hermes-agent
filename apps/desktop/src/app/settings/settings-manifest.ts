@@ -347,7 +347,7 @@ export const SETTINGS_MANIFEST = {
     },
     companion: {
       subpage: 'companion',
-      keywords: ['companion', 'mascot', 'companiondex', 'companion', 'buddy'],
+      keywords: ['companion', 'mascot', 'petdex', 'companion', 'buddy'],
       copy: t => ({ label: t.settings.appearance.companion.chooseTitle, description: t.settings.appearance.companion.chooseDesc })
     }
   },

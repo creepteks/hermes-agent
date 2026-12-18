@@ -6932,7 +6932,7 @@ export interface RpcMethods {
   'companion.disable': { params: ProfileParams; result: OkResult }
   /** Export an installed companion as a re-importable .zip. */
   'companion.export': { params: CompanionSlugParams; result: CompanionExportResult }
-  /** Companiondex gallery + local install state (installed-only offline); localOnly skips the remote manifest. */
+  /** Petdex gallery + local install state (installed-only offline); localOnly skips the remote manifest. */
   'companion.gallery': { params: CompanionGalleryParams; result: CompanionGalleryResult }
   /** Candidate base looks for a new companion (draft step); drafts also stream via companion.generate.progress. */
   'companion.generate': { params: CompanionGenerateParams; result: CompanionGenerateResult }

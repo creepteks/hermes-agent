@@ -1,5 +1,5 @@
 /**
- * Companion tiles: frame 0 of a companiondex spritesheet, cropped server-side by the
+ * Companion tiles: frame 0 of a petdex spritesheet, cropped server-side by the
  * gateway's `companion.thumb` RPC and cached per slug.
  *
  * Why the tile goes through the gateway rather than fetching the CDN sheet
@@ -119,7 +119,7 @@ describe('the companion gallery', () => {
 
 describe('the companion thumb cache', () => {
   it('selects a locally hatched companion that has no spritesheet URL', async () => {
-    // Generator-hatched companions are absent from the companiondex manifest, so the
+    // Generator-hatched companions are absent from the petdex manifest, so the
     // gallery reports spritesheetUrl: "". The gateway crops the installed
     // sheet off disk — the slug is the identity, not the URL.
     useQueryMock.mockReturnValue({

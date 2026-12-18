@@ -1,5 +1,5 @@
 /**
- * Cmd-K "Companions…" page — browse the companiondex gallery, adopt/switch, toggle off.
+ * Cmd-K "Companions…" page — browse the petdex gallery, adopt/switch, toggle off.
  *
  * A thin view over the `companion-gallery` store: it subscribes to the shared atoms
  * and calls the store's actions. The store owns fetching, caching, the thumb

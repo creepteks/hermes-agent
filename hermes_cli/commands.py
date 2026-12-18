@@ -260,7 +260,7 @@ COMMAND_REGISTRY: list[CommandDef] = [
                subcommands=("pending", "approve", "reject", "approval")),
     CommandDef("bundles", "List skill bundles (aliases /<name> for multiple skills)",
                "Tools & Skills", execute="bundles"),
-    CommandDef("companion", "Toggle or adopt a companiondex mascot (/companion, /companion list, /companion <slug>)",
+    CommandDef("companion", "Toggle or adopt a petdex mascot (/companion, /companion list, /companion <slug>)",
                "Tools & Skills", cli_only=True, args_hint="[toggle|list|scale <n>|hatch <description>|<slug>]",
                subcommands=("toggle", "list", "scale", "off", "hatch")),
     CommandDef("learn", "Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)",

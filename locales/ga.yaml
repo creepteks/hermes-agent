@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Liostáil cuachta scileanna (ailiasanna /<name> do scileanna iomadúla)"
   companion:
-    description: "Scoránaigh nó uchtaigh mascóid companiondex (/companion, /companion list, /companion <slug>)"
+    description: "Scoránaigh nó uchtaigh mascóid petdex (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Foghlaim scil in-athúsáidte ó rud ar bith a chuireann tú síos (eolairí, URLanna, an comhrá seo, nótaí)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Peata curtha i leataobh."
       usage_scale: "(o_o) Úsáid: /companion scale <factor>  (m.sh. /companion scale 0.5)"
       scale_set: "(^_^) Scála an pheata → {scale}."
-      fetching: "(o_o) Ag fáil '{name}' ón companiondex…"
+      fetching: "(o_o) Ag fáil '{name}' ón petdex…"
       adopt_failed: "(x_x) Níorbh fhéidir '{name}' a uchtú: {error}"
       error: "(x_x) {error}"
     diff:

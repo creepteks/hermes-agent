@@ -1,5 +1,5 @@
 /**
- * The Companion tab: browse the companiondex gallery and use a companion's first sprite
+ * The Companion tab: browse the petdex gallery and use a companion's first sprite
  * frame as the bot's profile picture.
  */
 
@@ -9,13 +9,13 @@ import { useEffect, useState } from 'react'
 import { useBots } from './i18n'
 import { ID } from './shared'
 
-// ── companion tab: attach a companiondex companion that lives beside the avatar ─────────
+// ── companion tab: attach a petdex companion that lives beside the avatar ─────────
 
-// A companiondex "spritesheet" is the FULL animation sheet (1536×1872 webp, ~2MB;
+// A petdex "spritesheet" is the FULL animation sheet (1536×1872 webp, ~2MB;
 // 8×9 grid of 192×208 frames). Cropping frame 0 client-side meant downloading
-// megabytes per tile, a UA-less CDN fetch the companiondex CDN rejects with 403
+// megabytes per tile, a UA-less CDN fetch the petdex CDN rejects with 403
 // (#90465), and it could never serve companions hatched locally — those are absent
-// from the companiondex manifest, so `companion.gallery` reports an EMPTY spritesheetUrl.
+// from the petdex manifest, so `companion.gallery` reports an EMPTY spritesheetUrl.
 // The gateway's `companion.thumb` crops + downsamples frame 0 server-side (installed
 // sheet off disk, else the host-validated CDN URL) and returns a small PNG data
 // URI: one path for every companion, same-origin through the authenticated gateway.
@@ -114,7 +114,7 @@ function CompanionThumb({ slug, spriteUrl, size = 40 }: CompanionThumbProps) {
   )
 }
 
-/** One companiondex companion as `companion.gallery` reports it. */
+/** One petdex companion as `companion.gallery` reports it. */
 interface CompanionGalleryEntry {
   curated?: boolean
   displayName?: string
@@ -159,7 +159,7 @@ export function CompanionTab({ image, onImage }: CompanionTabProps) {
   if (!companions.length) {
     return (
       <div className="px-2 py-3 text-center text-xs text-(--ui-text-tertiary)">
-        No companions in the companiondex gallery. Run `hermes companions` to explore.
+        No companions in the petdex gallery. Run `hermes companions` to explore.
       </div>
     )
   }

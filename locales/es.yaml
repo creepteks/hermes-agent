@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Listar paquetes de skills (alias /<name> para varias skills)"
   companion:
-    description: "Alternar o adoptar una mascota de companiondex (/companion, /companion list, /companion <slug>)"
+    description: "Alternar o adoptar una mascota de petdex (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Aprender una skill reutilizable a partir de lo que describas (directorios, URLs, este chat, notas)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Mascota guardada."
       usage_scale: "(o_o) Uso: /companion scale <factor>  (p. ej. /companion scale 0.5)"
       scale_set: "(^_^) Escala de la mascota → {scale}."
-      fetching: "(o_o) Obteniendo '{name}' del companiondex…"
+      fetching: "(o_o) Obteniendo '{name}' del petdex…"
       adopt_failed: "(x_x) No se pudo adoptar '{name}': {error}"
       error: "(x_x) {error}"
     diff:

@@ -1741,7 +1741,7 @@ _companion_cancel_lock = threading.Lock()
 _companion_cancelled: set[str] = set()
 _COMPANION_REFERENCE_MIME_EXT = {"png": "png", "jpeg": "jpg", "jpg": "jpg", "webp": "webp", "gif": "gif"}
 try:
-    _COMPANION_REFERENCE_MAX_BYTES = max(1, int(os.environ.get("HERMES_COMPANION_REFERENCE_MAX_BYTES") or str(16 * 1024 * 1024)))  # health: allow HX002 HX005 -- env var carried over from the pre-rename HERMES_PET_* one (only the name changed)
+    _COMPANION_REFERENCE_MAX_BYTES = max(1, int(os.environ.get("HERMES_PET_REFERENCE_MAX_BYTES") or str(16 * 1024 * 1024)))
 except (TypeError, ValueError):
     _COMPANION_REFERENCE_MAX_BYTES = 16 * 1024 * 1024
 

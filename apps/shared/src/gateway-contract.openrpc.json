@@ -512,7 +512,7 @@
     },
     {
       "name": "companion.gallery",
-      "summary": "Companiondex gallery + local install state (installed-only offline); localOnly skips the remote manifest.",
+      "summary": "Petdex gallery + local install state (installed-only offline); localOnly skips the remote manifest.",
       "params": [
         {
           "name": "params",

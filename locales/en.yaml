@@ -1717,7 +1717,7 @@ slash:
   bundles:
     description: "List skill bundles (aliases /<name> for multiple skills)"
   companion:
-    description: "Toggle or adopt a companiondex mascot (/companion, /companion list, /companion <slug>)"
+    description: "Toggle or adopt a petdex mascot (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)"
   init:
@@ -2895,7 +2895,7 @@ cli:
       put_away: "(-_-)zzZ Companion put away."
       usage_scale: "(o_o) Usage: /companion scale <factor>  (e.g. /companion scale 0.5)"
       scale_set: "(^_^) Companion scale → {scale}."
-      fetching: "(o_o) Fetching '{name}' from companiondex…"
+      fetching: "(o_o) Fetching '{name}' from petdex…"
       adopt_failed: "(x_x) Couldn't adopt '{name}': {error}"
       error: "(x_x) {error}"
     diff:

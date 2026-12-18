@@ -1,4 +1,4 @@
-"""The base-CLI companiondex pane: reactive half-block sprite above the prompt.
+"""The base-CLI petdex pane: reactive half-block sprite above the prompt.
 
 Mirrors the TUI's CompanionPane. The methods are tested in isolation via __new__ so
 we don't pay the full HermesCLI.__init__ cost; a synthetic spritesheet exercises
@@ -37,7 +37,7 @@ def boba_like(tmp_path, monkeypatch):
     companion_dir = store.companions_dir() / "boba"
     companion_dir.mkdir(parents=True, exist_ok=True)
     sheet.save(companion_dir / "spritesheet.webp")
-    (companion_dir / "companion.json").write_text(
+    (companion_dir / "pet.json").write_text(
         '{"id":"boba","displayName":"Boba","description":"d","spritesheetPath":"spritesheet.webp"}'
     )
     return "boba"

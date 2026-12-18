@@ -573,7 +573,7 @@ class CLIInitMixin:
         self._spinner_text = self._command_status = ""
         self._last_scrollback_tool: str = ""  # "new" mode dedup
         self._command_running = self._command_blocks_input = False
-        # Companiondex mascot (display.companion): kitty placeholders on kitty/Ghostty, half-blocks elsewhere.
+        # Petdex mascot (display.companion): kitty placeholders on kitty/Ghostty, half-blocks elsewhere.
         self._companion_renderer = self._companion_anim_thread = None
         self._companion_slug = self._companion_kitty_pending = ""
         self._companion_enabled = self._companion_anim_running = False

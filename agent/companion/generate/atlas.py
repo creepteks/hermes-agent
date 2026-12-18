@@ -2,9 +2,9 @@
 
 Image models draw a row of poses well but can't do exact grid geometry, so the
 model never owns the layout: it emits one loose strip per state and these ops
-slice it into centered transparent 192x208 cells packed into the companiondex/Codex
+slice it into centered transparent 192x208 cells packed into the petdex/Codex
 atlas (8 cols x 9 rows, 1536x1872; see ``constants.CODEX_STATE_ROWS``).
-Segmentation/fit/residue logic adapted from OpenAI's ``hatch-companion`` skill (Apache-2.0).
+Segmentation/fit/residue logic adapted from OpenAI's ``hatch-pet`` skill (Apache-2.0).
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ CELL_WIDTH = FRAME_W
 CELL_HEIGHT = FRAME_H
 
 # (state, row index, frame count). Order/row indices MUST match
-# ``constants.CODEX_STATE_ROWS``; frame counts mirror the companiondex ``hatch-companion``
+# ``constants.CODEX_STATE_ROWS``; frame counts mirror the petdex ``hatch-pet``
 # spec. Rows shorter than 8 leave their tail transparent (renderer trims it).
 # ``running`` is the in-place *working* state; ``running-right``/``-left`` walk.
 ROW_SPECS: list[tuple[str, int, int]] = [
@@ -38,7 +38,7 @@ ATLAS_HEIGHT = len(ROW_SPECS) * CELL_HEIGHT
 
 _ALPHA_FLOOR = 16  # alpha at/below which a pixel is "background"
 _CELL_PAD = 10  # padding kept around a fitted sprite
-_NORMALIZE_PAD = 14  # normalized cells fill like real companiondex companions (~5px from the edges)
+_NORMALIZE_PAD = 14  # normalized cells fill like real petdex companions (~5px from the edges)
 _SIDE_LOBE_RATIO = 0.18  # adjacent-pose bleed is a small lobe; sizeable lobes (wide poses) survive
 _NEIGHBOURS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 _NEAREST = Image.Resampling.NEAREST  # interpolating resamples blur hard pixel-art edges

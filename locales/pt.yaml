@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Listar pacotes de skills (aliases /<nome> para várias skills)"
   companion:
-    description: "Alternar ou adotar um mascote do companiondex (/companion, /companion list, /companion <slug>)"
+    description: "Alternar ou adotar um mascote do petdex (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Aprender uma skill reutilizável a partir de qualquer coisa que você descrever (diretórios, URLs, este chat, notas)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Companion guardado."
       usage_scale: "(o_o) Uso: /companion scale <fator>  (ex.: /companion scale 0.5)"
       scale_set: "(^_^) Escala do companion → {scale}."
-      fetching: "(o_o) Buscando '{name}' no companiondex…"
+      fetching: "(o_o) Buscando '{name}' no petdex…"
       adopt_failed: "(x_x) Não foi possível adotar '{name}': {error}"
       error: "(x_x) {error}"
     diff:

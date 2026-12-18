@@ -64,7 +64,7 @@ const KITTY_PLACEHOLDER = '\u{10eeee}'
 // cramped, so the transcript collapses to reserving bottom rows instead.
 const MIN_GUTTER_BODY_COLS = 72
 
-// Companiondex mascot — a small floating overlay riding the bottom-right corner just
+// Petdex mascot — a small floating overlay riding the bottom-right corner just
 // above the status bar, with a little top/left breathing room. It reserves no
 // layout rows (the transcript scrolls underneath); instead it publishes its
 // footprint so the transcript can keep its text clear of it (right gutter on

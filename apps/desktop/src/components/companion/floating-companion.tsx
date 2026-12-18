@@ -46,7 +46,7 @@ function facing(leftX: number, companionW: number): string {
 const companionInfoByProfile = new Map<string, CompanionInfo>()
 
 /**
- * In-window floating companiondex mascot. Always-on-top within the app, draggable,
+ * In-window floating petdex mascot. Always-on-top within the app, draggable,
  * and reactive to agent activity via `$companionState`. Fetches the active companion via
  * the shared `companion.info` RPC; renders nothing until a companion is installed +
  * enabled.

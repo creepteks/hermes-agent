@@ -4,8 +4,8 @@ Two prompt shapes: a *base* prompt (prompt-only, produces the canonical look the
 user picks between) and per-*state* *row* prompts (grounded on the chosen base,
 produce one horizontal strip of N poses). The identity lock and "one transparent
 row" framing matter more than flowery description. We generate the full
-companiondex/Codex nine-state set (:data:`agent.companion.generate.atlas.ROW_SPECS`) so a
-hatched companion is a valid ``companiondex submit`` spritesheet.
+petdex/Codex nine-state set (:data:`agent.companion.generate.atlas.ROW_SPECS`) so a
+hatched companion is a valid ``petdex submit`` spritesheet.
 """
 
 from __future__ import annotations
@@ -38,12 +38,12 @@ STATE_ACTIONS: dict[str, str] = {
 }
 
 _STYLE_HINTS: dict[str, str] = {
-    # Default to the popular companiondex look: crisp 16-bit PIXEL ART, not the smooth
+    # Default to the popular petdex look: crisp 16-bit PIXEL ART, not the smooth
     # 2D illustration (let alone 3D render) gpt-image reaches for by default.
     "auto": (
         " Style: crisp 16-bit PIXEL-ART game sprite — visible square pixels, a small "
         "limited palette, clean dark outline, flat cel shading, chunky chibi "
-        "proportions, like a classic SNES/JRPG party member or a companiondex.dev mascot. "
+        "proportions, like a classic SNES/JRPG party member or a petdex.dev mascot. "
         "Absolutely NOT 3D-rendered, NOT a smooth painted or vector illustration, "
         "NOT photorealistic — no soft gradients, no realistic lighting, no figurine look."
     ),

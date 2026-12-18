@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Skill-Bundles auflisten (Aliasse /<name> für mehrere Skills)"
   companion:
-    description: "Companiondex-Maskottchen umschalten oder adoptieren (/companion, /companion list, /companion <slug>)"
+    description: "Petdex-Maskottchen umschalten oder adoptieren (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Einen wiederverwendbaren Skill aus allem lernen, was Sie beschreiben (Verzeichnisse, URLs, dieser Chat, Notizen)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Haustier weggelegt."
       usage_scale: "(o_o) Verwendung: /companion scale <Faktor>  (z. B. /companion scale 0.5)"
       scale_set: "(^_^) Haustiergröße → {scale}."
-      fetching: "(o_o) Hole '{name}' aus dem Companiondex…"
+      fetching: "(o_o) Hole '{name}' aus dem Petdex…"
       adopt_failed: "(x_x) '{name}' konnte nicht adoptiert werden: {error}"
       error: "(x_x) {error}"
     diff:

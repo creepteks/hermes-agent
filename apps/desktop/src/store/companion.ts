@@ -7,7 +7,7 @@ import { $activeGatewayProfile, normalizeProfileKey } from '@/store/profile'
 import { $connection } from '@/store/session'
 
 /**
- * Companiondex mascot state for the desktop floating companion.
+ * Petdex mascot state for the desktop floating companion.
  *
  * The spritesheet payload comes from the gateway `companion.info` RPC (shared with
  * the TUI). The animation *state* is derived here from the same activity

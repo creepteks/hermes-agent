@@ -259,7 +259,7 @@ export const enRedesign: RedesignOverlay = {
       themeProfileNote: profile => `Saved for ${profile} — each agent keeps its own theme.`,
       companion: {
         intro:
-          'Adopt an animated companiondex mascot that floats over the app and reacts to what the agent is doing — running while tools execute, celebrating on success, sulking on errors.'
+          'Adopt an animated petdex mascot that floats over the app and reacts to what the agent is doing — running while tools execute, celebrating on success, sulking on errors.'
       },
       sessionDensityTitle: 'Chat List Density',
       sessionDensityDesc: 'Choose how much context appears beneath chat titles in the sidebar.'

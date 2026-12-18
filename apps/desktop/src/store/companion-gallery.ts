@@ -13,7 +13,7 @@ import {
 } from '@/store/companion'
 
 /**
- * Feature store for the companiondex gallery picker (Cmd+K "Companions…" + Settings).
+ * Feature store for the petdex gallery picker (Cmd+K "Companions…" + Settings).
  *
  * Why this exists: `companion.gallery` does a *network* manifest fetch on the gateway,
  * so re-pulling it after every adopt/toggle made the picker feel laggy and made
@@ -35,7 +35,7 @@ export interface GalleryCompanion {
   displayName: string
   installed: boolean
   spritesheetUrl?: string
-  /** companiondex's hand-picked set — used only to rank "popular" companions first. */
+  /** petdex's hand-picked set — used only to rank "popular" companions first. */
   curated?: boolean
   /** Hatched locally by the user (createdBy=generator) — badged + ranked first. */
   generated?: boolean
@@ -140,7 +140,7 @@ export function loadCompanionGallery(request: GatewayRequest, options: { force?:
     let localOk = false
 
     try {
-      // Phase 1: local companions only — instant, never blocks on the remote companiondex
+      // Phase 1: local companions only — instant, never blocks on the remote petdex
       // manifest. The user's own/generated companions render right away.
       const [local] = await Promise.all([
         companionRpc<CompanionGallery>(request, 'companion.gallery', { localOnly: true }, owner),
@@ -164,13 +164,13 @@ export function loadCompanionGallery(request: GatewayRequest, options: { force?:
         // Only surface a hard error when we have nothing to show; a transient
         // hiccup mid-session leaves the cached gallery intact.
         $companionGalleryStatus.set('error')
-        $companionGalleryError.set(e instanceof Error ? e.message : 'Could not reach the companiondex gallery.')
+        $companionGalleryError.set(e instanceof Error ? e.message : 'Could not reach the petdex gallery.')
       }
     } finally {
       galleryLoad = null
     }
 
-    // Phase 2: merge in the full companiondex catalog in the background. A slow/failed
+    // Phase 2: merge in the full petdex catalog in the background. A slow/failed
     // manifest fetch never hides the local companions shown in phase 1.
     if (localOk) {
       try {
@@ -181,7 +181,7 @@ export function loadCompanionGallery(request: GatewayRequest, options: { force?:
           $companionGalleryStatus.set('ready')
         }
       } catch {
-        // Keep the local-only gallery; the companiondex catalog just stays unmerged.
+        // Keep the local-only gallery; the petdex catalog just stays unmerged.
       }
     }
   })()
@@ -247,7 +247,7 @@ async function syncInfo(request: GatewayRequest, owner: string = companionProfil
  * Reflect a just-adopted *local* companion without any network: optimistically mark it
  * active/installed in the cached gallery and repaint the live mascot via the
  * local `companion.info`. Adopting a generated companion is a disk+config op — it must never
- * wait on `companion.gallery`'s remote companiondex manifest fetch.
+ * wait on `companion.gallery`'s remote petdex manifest fetch.
  */
 export async function applyAdoptedCompanion(request: GatewayRequest, slug: string, displayName: string): Promise<void> {
   patchGallery(gallery => ({
@@ -434,7 +434,7 @@ export function setCompanionScale(request: GatewayRequest, scale: number): void 
   }, 200)
 }
 
-/** Export a companion as a `.zip` (companion.json + spritesheet) and save it via the browser. */
+/** Export a companion as a `.zip` (pet.json + spritesheet) and save it via the browser. */
 export async function exportCompanion(request: GatewayRequest, slug: string, fallback: string): Promise<boolean> {
   $companionBusy.set(slug)
   $companionGalleryError.set(null)
@@ -535,7 +535,7 @@ export function removeCompanion(request: GatewayRequest, slug: string, fallback:
       ...g,
       enabled: g.active === slug ? false : g.enabled,
       active: g.active === slug ? '' : g.active,
-      // Companiondex companions can be reinstalled from the manifest, so we just mark them
+      // Petdex companions can be reinstalled from the manifest, so we just mark them
       // uninstalled. Generated / local-only companions have no remote source — once
       // deleted they're gone, so drop them from the list entirely.
       companions: g.companions.flatMap(p => {

@@ -454,7 +454,7 @@ export const zhHantSettings = {
       companion: {
         title: '寵物',
         intro:
-          '領養一隻懸浮在應用上的 companiondex 動畫寵物，它會根據 Hermes 的狀態做出反應——工具執行時奔跑、成功時歡呼、出錯時沮喪。',
+          '領養一隻懸浮在應用上的 petdex 動畫寵物，它會根據 Hermes 的狀態做出反應——工具執行時奔跑、成功時歡呼、出錯時沮喪。',
         restartHint: '寵物功能需要重新啟動——目前執行的應用在此功能加入前啟動。請結束並重新開啟 Hermes，然後回到此處。',
         scaleTitle: '大小',
         scaleDesc: '調整懸浮寵物的大小，所有介面即時生效。',
@@ -463,7 +463,7 @@ export const zhHantSettings = {
         chooseTitle: '選擇寵物',
         chooseDesc: '選擇後會自動安裝（如需）並設為目前寵物。',
         searchPlaceholder: '搜尋寵物…',
-        unreachable: '無法連線至 companiondex 畫廊。請檢查網路連線並重新開啟此頁面。',
+        unreachable: '無法連線至 petdex 畫廊。請檢查網路連線並重新開啟此頁面。',
         noMatch: query => `沒有符合「${query}」的寵物。`,
         installedTag: '已安裝',
         generatedTag: '生成',

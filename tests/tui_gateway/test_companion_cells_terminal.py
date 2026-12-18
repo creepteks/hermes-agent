@@ -16,7 +16,7 @@ def boba(tmp_path, monkeypatch):
     companion_dir = store.companions_dir() / "boba"
     companion_dir.mkdir(parents=True)
     PIL.new("RGBA", (FRAME_W * 8, FRAME_H * 9), (40, 60, 120, 255)).save(companion_dir / "spritesheet.webp")
-    (companion_dir / "companion.json").write_text('{"id":"boba","displayName":"Boba","spritesheetPath":"spritesheet.webp"}')
+    (companion_dir / "pet.json").write_text('{"id":"boba","displayName":"Boba","spritesheetPath":"spritesheet.webp"}')
     monkeypatch.setattr(server, "_companion_display_cfg", lambda: {"enabled": True, "slug": "boba", "render_mode": "auto"})
     for key in ("TMUX", "STY", "TERM_PROGRAM", "WEZTERM_PANE", "KITTY_WINDOW_ID", "ITERM_SESSION_ID"):
         monkeypatch.delenv(key, raising=False)

@@ -52,7 +52,7 @@ def resolve_mode(configured: str | None, *, stream=None) -> str:
     return detect_terminal_graphics() if mode == "auto" else mode
 
 
-# Max alpha at/below which a frame is blank padding: companiondex sheets are left-packed,
+# Max alpha at/below which a frame is blank padding: petdex sheets are left-packed,
 # so short states have transparent trailing cells; animating into one flashes blank.
 _BLANK_ALPHA = 8
 

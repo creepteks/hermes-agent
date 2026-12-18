@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "스킬 번들 목록 (여러 스킬을 묶은 /<name> 별칭)"
   companion:
-    description: "companiondex 마스코트 전환 또는 입양 (/companion, /companion list, /companion <slug>)"
+    description: "petdex 마스코트 전환 또는 입양 (/companion, /companion list, /companion <slug>)"
   learn:
     description: "설명한 내용(디렉터리, URL, 이 채팅, 메모)에서 재사용 가능한 스킬 학습"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ 펫을 재웠어요."
       usage_scale: "(o_o) 사용법: /companion scale <배율>  (예: /companion scale 0.5)"
       scale_set: "(^_^) 펫 크기 → {scale}."
-      fetching: "(o_o) companiondex에서 '{name}' 가져오는 중…"
+      fetching: "(o_o) petdex에서 '{name}' 가져오는 중…"
       adopt_failed: "(x_x) '{name}'을(를) 입양하지 못했어요: {error}"
       error: "(x_x) {error}"
     diff:

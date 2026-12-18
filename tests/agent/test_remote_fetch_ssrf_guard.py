@@ -40,7 +40,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
                     "</loc></sitemap></sitemapindex>").encode()
             ctype = "application/xml"
         elif self.path.endswith(".json"):
-            body, ctype = b'{"companions": []}', "application/json"
+            body, ctype = b'{"pets": []}', "application/json"
         else:
             body, ctype = PNG, "image/png"
         self.send_response(200)

@@ -1934,7 +1934,7 @@ with the backend's files, go through your plugin's `ctx.rest` routes.
 
 ### Companion bubble — `ctx.companion` [#companion-bubble]
 
-The core companion (the companiondex mascot, in-window or popped out into its own OS
+The core companion (the petdex mascot, in-window or popped out into its own OS
 window) has a speech bubble. `ctx.companion` lets a plugin put a short line in it,
 so you never have to find the companion in the app DOM or float your own overlay
 over it:

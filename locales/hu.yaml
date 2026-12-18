@@ -1667,7 +1667,7 @@ slash:
   bundles:
     description: "Skillcsomagok listázása (/<name> aliasok több skillhez)"
   companion:
-    description: "Companiondex kabala be-/kikapcsolása vagy befogadása (/companion, /companion list, /companion <slug>)"
+    description: "Petdex kabala be-/kikapcsolása vagy befogadása (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Újrahasznosítható skill tanulása bármiből, amit leírsz (mappák, URL-ek, ez a chat, jegyzetek)"
   init:
@@ -2816,7 +2816,7 @@ cli:
       put_away: "(-_-)zzZ Kisállat elrakva."
       usage_scale: "(o_o) Használat: /companion scale <szorzó>  (pl. /companion scale 0.5)"
       scale_set: "(^_^) Kisállat mérete → {scale}."
-      fetching: "(o_o) '{name}' letöltése a companiondexből…"
+      fetching: "(o_o) '{name}' letöltése a petdexből…"
       adopt_failed: "(x_x) Nem sikerült befogadni: '{name}': {error}"
       error: "(x_x) {error}"
     diff:

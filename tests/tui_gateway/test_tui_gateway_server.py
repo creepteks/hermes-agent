@@ -8730,7 +8730,7 @@ def test_companion_gallery_quoted_false_enabled_reports_disabled(tmp_path, monke
     """display.companion.enabled: "false" (quoted) must report enabled=False.
 
     The old check was bool(value) — bool('false') is True, so a hand-edited
-    quoted YAML value kept the companiondex mascot enabled against the operator's
+    quoted YAML value kept the petdex mascot enabled against the operator's
     explicit intent.
     """
     import hermes_yaml as yaml

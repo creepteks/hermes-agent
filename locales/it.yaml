@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Elenca i bundle di skill (alias /<nome> per più skill)"
   companion:
-    description: "Attiva/disattiva o adotta una mascotte companiondex (/companion, /companion list, /companion <slug>)"
+    description: "Attiva/disattiva o adotta una mascotte petdex (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Impara una skill riutilizzabile da qualsiasi cosa tu descriva (directory, URL, questa chat, appunti)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Companion messo a riposo."
       usage_scale: "(o_o) Uso: /companion scale <factor>  (es. /companion scale 0.5)"
       scale_set: "(^_^) Scala del companion → {scale}."
-      fetching: "(o_o) Recupero di '{name}' dal companiondex…"
+      fetching: "(o_o) Recupero di '{name}' dal petdex…"
       adopt_failed: "(x_x) Impossibile adottare '{name}': {error}"
       error: "(x_x) {error}"
     diff:

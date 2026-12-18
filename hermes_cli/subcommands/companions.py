@@ -8,8 +8,8 @@ import logging
 def build_companions_parser(subparsers) -> None:
     """Attach the ``companions`` subcommand to ``subparsers``."""
     companions_parser = subparsers.add_parser(
-        "companions", help="Browse, install, and select companiondex animated companions",
-        description="Companiondex (https://github.com/crafter-station/companiondex) is a public "
+        "companions", help="Browse, install, and select petdex animated companions",
+        description="Petdex (https://github.com/crafter-station/petdex) is a public "
             "gallery of animated sprite companions for coding agents. Install one "
             "and Hermes shows it reacting to agent activity across the CLI, "
             "TUI, and desktop app.")

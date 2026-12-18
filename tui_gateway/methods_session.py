@@ -1461,7 +1461,7 @@ def _(rid, params: dict) -> dict:
 
 @_companion_method("companion.gallery", fail_open={"enabled": False, "active": "", "companions": []})
 def _(rid, params: dict) -> dict:
-    """Companiondex gallery + local install state (installed-only offline); ``localOnly`` skips the remote manifest."""
+    """Petdex gallery + local install state (installed-only offline); ``localOnly`` skips the remote manifest."""
     local_only = bool(params.get("localOnly"))
     from agent.companion import store
     companion_cfg = _companion_display_cfg()
@@ -1476,7 +1476,7 @@ def _(rid, params: dict) -> dict:
             gallery.append({
                 "slug": entry.slug, "displayName": entry.display_name, "installed": entry.slug in installed,
                 "spritesheetUrl": entry.spritesheet_url,
-                # No popularity metric; companiondex's hand-picked set (by asset path) is closest.
+                # No popularity metric; petdex's hand-picked set (by asset path) is closest.
                 "curated": "/curated/" in entry.spritesheet_url,
                 "generated": entry.slug in installed and installed[entry.slug].generated})
     except Exception as exc:

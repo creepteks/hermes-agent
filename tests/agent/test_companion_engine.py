@@ -1,4 +1,4 @@
-"""Tests for the companiondex companion engine (agent/companion/*).
+"""Tests for the petdex companion engine (agent/companion/*).
 
 Behavior/invariant focused — no network, no live manifest. A tiny synthetic
 spritesheet is generated with Pillow so render paths exercise real decode
@@ -59,7 +59,7 @@ def test_todos_all_done():
 
 
 def test_state_row_index_maps_to_supported_atlas_taxonomies():
-    # Current Companiondex sheets are 8 columns x 9 rows.
+    # Current Petdex sheets are 8 columns x 9 rows.
     assert constants.state_row_index(CompanionState.IDLE, 9) == 0
     assert constants.state_row_index(CompanionState.WAVE, 9) == 3
     assert constants.state_row_index(CompanionState.JUMP, 9) == 4
@@ -68,7 +68,7 @@ def test_state_row_index_maps_to_supported_atlas_taxonomies():
     assert constants.state_row_index(CompanionState.RUN, 9) == 7
     assert constants.state_row_index(CompanionState.REVIEW, 9) == 8
 
-    # Legacy Hermes/companiondex sheets were 8 rows with Hermes state names packed in
+    # Legacy Hermes/petdex sheets were 8 rows with Hermes state names packed in
     # order. Keep those readable instead of forcing old installs through the
     # newer Codex taxonomy.
     assert constants.state_row_index(CompanionState.WAVE, 8) == 1
@@ -116,7 +116,7 @@ def boba_like(tmp_path, monkeypatch):
     companion_dir = store.companions_dir() / "boba"
     companion_dir.mkdir(parents=True, exist_ok=True)
     sheet.save(companion_dir / "spritesheet.webp")
-    (companion_dir / "companion.json").write_text(
+    (companion_dir / "pet.json").write_text(
         '{"id":"boba","displayName":"Boba","description":"d","spritesheetPath":"spritesheet.webp"}'
     )
     return companion_dir
@@ -135,7 +135,7 @@ def boba_like(tmp_path, monkeypatch):
 def test_trims_trailing_blank_frames(tmp_path):
     """Ragged state rows (real frames + transparent padding) trim to real count.
 
-    companiondex sheets are left-packed: a state with fewer than FRAMES_PER_STATE real
+    petdex sheets are left-packed: a state with fewer than FRAMES_PER_STATE real
     frames pads the trailing columns transparent. Stepping into one flashes the
     companion blank, so the engine must stop the row at the first gap.
     """

@@ -100,7 +100,7 @@ The install also ships `hermes-agent`, a minimal runner that sends one query and
 | `hermes portal` | Nous Portal status, subscription link, and Tool Gateway routing. See [Tool Gateway](../user-guide/features/tool-gateway.mdx). |
 | `hermes tools` | Configure enabled tools per platform. |
 | `hermes computer-use` | Install or check the Computer Use (cua-driver) backend (macOS/Windows/Linux). |
-| `hermes companions` | Browse, install, and select [companiondex](../user-guide/features/companions.md) animated companions shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. |
+| `hermes companions` | Browse, install, and select [petdex](../user-guide/features/companions.md) animated companions shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. |
 | `hermes clipboard image` | Write this machine's clipboard image to a file (`--json` for scripts). Device-local: no gateway, no session store. |
 | `hermes sessions` | Browse, export, prune, rename, and delete sessions. |
 | `hermes insights` | Show token/cost/activity analytics. |
@@ -1892,11 +1892,11 @@ subcommand, so it cannot see the host's clipboard and `--out` is a path inside t
 hermes companions <list|install|select|show|off|scale|remove|doctor>
 ```
 
-[Companiondex](https://github.com/crafter-station/companiondex) is a public gallery of animated sprite companions for coding agents. Install one and Hermes shows it reacting to agent activity across the CLI, TUI, and desktop app.
+[Petdex](https://github.com/crafter-station/petdex) is a public gallery of animated sprite companions for coding agents. Install one and Hermes shows it reacting to agent activity across the CLI, TUI, and desktop app.
 
 | Subcommand | Description |
 |------------|-------------|
-| `list` | Browse the companiondex gallery. |
+| `list` | Browse the petdex gallery. |
 | `install` | Install a companion from the gallery. |
 | `select` | Set the active companion (writes `display.companion.*`). |
 | `show` | Animate the active companion in the terminal. |

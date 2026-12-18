@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "列出技能套件（以 /<name> 作為多個技能的別名）"
   companion:
-    description: "切換或領養 companiondex 吉祥物（/companion、/companion list、/companion <slug>）"
+    description: "切換或領養 petdex 吉祥物（/companion、/companion list、/companion <slug>）"
   learn:
     description: "從你描述的任何內容學習可重用技能（目錄、URL、此聊天、筆記）"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ 已收起寵物。"
       usage_scale: "(o_o) 用法：/companion scale <factor>  （例如 /companion scale 0.5）"
       scale_set: "(^_^) 寵物縮放 → {scale}。"
-      fetching: "(o_o) 正在從 companiondex 取得「{name}」…"
+      fetching: "(o_o) 正在從 petdex 取得「{name}」…"
       adopt_failed: "(x_x) 無法領養「{name}」：{error}"
       error: "(x_x) {error}"
     diff:

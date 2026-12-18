@@ -13,7 +13,7 @@ import { type CompanionGallery, rankedGalleryCompanions } from '@/store/companio
 
 import type { AgentSettingsOwner } from './data'
 
-/** The companiondex catalog is thousands of entries: rank, then render this many until a search narrows it. */
+/** The petdex catalog is thousands of entries: rank, then render this many until a search narrows it. */
 const RENDER_CAP = 60
 
 interface CompanionThumbResult {

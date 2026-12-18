@@ -196,7 +196,7 @@ export const zhRedesign: RedesignOverlay = {
       resumeLastSessionDesc: '开启后，应用冷启动时重新打开最近的对话。关闭则始终从空白新对话开始。',
       companion: {
         intro:
-          '领养一只悬浮在应用上的 companiondex 动画宠物，它会根据智能体的状态做出反应——工具执行时奔跑、成功时欢呼、出错时沮丧。'
+          '领养一只悬浮在应用上的 petdex 动画宠物，它会根据智能体的状态做出反应——工具执行时奔跑、成功时欢呼、出错时沮丧。'
       }
     },
     uninstallSection: {

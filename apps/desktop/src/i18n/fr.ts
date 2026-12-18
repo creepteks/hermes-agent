@@ -1229,7 +1229,7 @@ export const frOverrides = {
       companion: {
         title: 'Animal de compagnie',
         intro:
-          "Adoptez une mascotte companiondex animée qui flotte au-dessus de l'application et réagit aux actions de Hermes — court pendant l'exécution des outils, fête les réussites, boude les erreurs.",
+          "Adoptez une mascotte petdex animée qui flotte au-dessus de l'application et réagit aux actions de Hermes — court pendant l'exécution des outils, fête les réussites, boude les erreurs.",
         restartHint:
           "Les animaux de compagnie nécessitent un redémarrage rapide — l'application en cours a démarré avant l'ajout de cette fonctionnalité. Fermez et rouvrez Hermes, puis revenez ici.",
         scaleTitle: 'Taille',
@@ -1239,7 +1239,7 @@ export const frOverrides = {
         chooseTitle: 'Choisir un animal',
         chooseDesc: "Le choisir l'installe (si nécessaire) et l'active.",
         searchPlaceholder: 'Rechercher des animaux…',
-        unreachable: "Impossible d'atteindre la galerie companiondex. Vérifiez votre connexion et rouvrez cette page.",
+        unreachable: "Impossible d'atteindre la galerie petdex. Vérifiez votre connexion et rouvrez cette page.",
         noMatch: query => `Aucun animal ne correspond à « ${query} ».`,
         installedTag: 'installé',
         generatedTag: 'Généré',
@@ -2926,8 +2926,8 @@ export const frOverrides = {
     companions: {
       title: 'Animaux de compagnie',
       placeholder: 'Rechercher des animaux…',
-      loading: 'Chargement de la galerie companiondex…',
-      error: "Impossible d'atteindre la galerie companiondex…",
+      loading: 'Chargement de la galerie petdex…',
+      error: "Impossible d'atteindre la galerie petdex…",
       staleBackend: 'Redémarrez Hermes pour utiliser les animaux — le backend précède cette fonctionnalité.',
       empty: 'Aucun animal correspondant.',
       turnOff: 'Éteindre',
@@ -4210,7 +4210,7 @@ export const frOverrides = {
       '/tools': 'Gérer les outils : /tools [list|disable|enable] [name...]',
       '/memory': 'Examiner les écritures mémoire en attente / activer ou désactiver la validation',
       '/bundles': 'Lister les lots de skills (alias /<name> pour plusieurs skills)',
-      '/companion': 'Afficher/masquer ou adopter une mascotte companiondex (/companion, /companion list, /companion boba)',
+      '/companion': 'Afficher/masquer ou adopter une mascotte petdex (/companion, /companion list, /companion boba)',
       '/hatch': 'Générer une nouvelle mascotte (ouvre le générateur)',
       '/learn':
         'Apprendre une skill réutilisable à partir de ce que vous décrivez (dossiers, URL, cette conversation, notes)',

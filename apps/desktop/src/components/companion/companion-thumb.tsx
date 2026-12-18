@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { PawPrint } from '@/lib/icons'
 
-// companiondex frames are a fixed 192×208 grid; the box matches that aspect.
+// petdex frames are a fixed 192×208 grid; the box matches that aspect.
 const THUMB_W = 40
 const THUMB_H = Math.round((THUMB_W * 208) / 192)
 
@@ -24,7 +24,7 @@ export function CompanionThumb({
   url?: string
   alt: string
   load: CompanionThumbLoader
-  /** Width in px; height follows the companiondex frame aspect. */
+  /** Width in px; height follows the petdex frame aspect. */
   size?: number
 }) {
   const [src, setSrc] = useState<string | null>(null)

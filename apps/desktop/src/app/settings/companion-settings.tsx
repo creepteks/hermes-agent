@@ -42,7 +42,7 @@ import { $gatewayState } from '@/store/session'
 import { ListRow, SectionHeading, ToggleRow } from './primitives'
 
 /**
- * Appearance opt-in for the floating companiondex mascot. A thin view over the shared
+ * Appearance opt-in for the floating petdex mascot. A thin view over the shared
  * `companion-gallery` store — it subscribes to the atoms and calls the store actions,
  * so the gallery is fetched once + cached and adopt/toggle/remove patch local
  * state instead of re-pulling the network gallery. The floating mascot polls
@@ -110,7 +110,7 @@ export function CompanionSettings() {
     }).then(ok => ok && triggerHaptic('crisp'))
   }
 
-  // The companiondex catalog is thousands of entries, so rank + cap how many render.
+  // The petdex catalog is thousands of entries, so rank + cap how many render.
   const RENDER_CAP = 60
   const sorted = rankedGalleryCompanions(gallery, query)
   const shown = sorted.slice(0, RENDER_CAP)
@@ -226,7 +226,7 @@ export function CompanionSettings() {
                               )}
                               {companion.installed && (
                                 // Generated companions have no remote source — deletion is
-                                // permanent, so confirm; companiondex companions just uninstall.
+                                // permanent, so confirm; petdex companions just uninstall.
                                 <CompanionAction
                                   danger
                                   icon={<Trash2 className="size-3.5" />}

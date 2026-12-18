@@ -4,7 +4,7 @@ interface EmptyHintProps {
   onExample: (prompt: string) => void
 }
 
-// Creative seed prompts — specifics make better companions (companiondex's own advice).
+// Creative seed prompts — specifics make better companions (petdex's own advice).
 // Short chips that wrap into a tight, centered cluster (capped width → 2 rows).
 const EXAMPLE_PROMPTS = ['bubble-tea otter', 'sock elf', 'pixel dragon', 'office cat', 'neon axolotl', 'moss golem']
 

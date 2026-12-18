@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Skill paketlerini listele (birden çok skill için /<name> takma adları)"
   companion:
-    description: "Bir companiondex maskotu aç/kapat veya sahiplen (/companion, /companion list, /companion <slug>)"
+    description: "Bir petdex maskotu aç/kapat veya sahiplen (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Tarif ettiğiniz her şeyden (dizinler, URL'ler, bu sohbet, notlar) yeniden kullanılabilir bir skill öğren"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Evcil hayvan kaldırıldı."
       usage_scale: "(o_o) Kullanım: /companion scale <çarpan>  (örn. /companion scale 0.5)"
       scale_set: "(^_^) Evcil hayvan ölçeği → {scale}."
-      fetching: "(o_o) '{name}' companiondex'ten getiriliyor…"
+      fetching: "(o_o) '{name}' petdex'ten getiriliyor…"
       adopt_failed: "(x_x) '{name}' sahiplenilemedi: {error}"
       error: "(x_x) {error}"
     diff:

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 11
-title: "Companions (Companiondex Mascots)"
+title: "Companions (Petdex Mascots)"
 description: "Adopt an animated mascot that reacts to agent activity across the CLI, TUI, and desktop app"
 ---
 
@@ -9,7 +9,7 @@ description: "Adopt an animated mascot that reacts to agent activity across the 
 Hermes can show an animated **companion** — a small mascot sprite that reacts to what
 the agent is doing (idle, running a tool, thinking, finishing, failing) across
 the **CLI**, **TUI**, and **desktop app**. Companions come from the public
-[companiondex](https://github.com/crafter-station/companiondex) gallery.
+[petdex](https://github.com/crafter-station/petdex) gallery.
 
 Companions are purely cosmetic. They have **no effect on prompt caching, tokens, or
 the agent's behavior** — the sprite is a display concern only. The feature is
@@ -17,8 +17,8 @@ the agent's behavior** — the sprite is a display concern only. The feature is
 
 ## How it works
 
-- Companions are installed into your agent's `companions/` directory
-  (`<HERMES_HOME>/companions/<slug>/`), so each [agent](../profiles.md) keeps its
+- Companions are installed into your agent's `pets/` directory
+  (`<HERMES_HOME>/pets/<slug>/`), so each [agent](../profiles.md) keeps its
   own set.
 - Selecting a companion writes `display.companion.slug` and `display.companion.enabled` to
   `config.yaml` — nothing is stored as a secret or env var.
@@ -113,7 +113,7 @@ Beyond installing pre-made companions from the gallery, Hermes can **generate a 
 How generation works (a two-step, cost-bounded flow):
 
 1. **Base drafts** — a handful of cheap, prompt-only "what should this companion look like" variants are generated. You pick one, or remix/retry for a fresh round.
-2. **Hatch** — the chosen base is used as a reference image to generate one grounded animation row per Hermes state (idle, thinking, tool use, etc.), which are deterministically sliced into frames and packed into a standard companiondex/Codex atlas (8×9 grid of 192×208 cells). The result is a valid spritesheet you keep — and could `companiondex submit`.
+2. **Hatch** — the chosen base is used as a reference image to generate one grounded animation row per Hermes state (idle, thinking, tool use, etc.), which are deterministically sliced into frames and packed into a standard petdex/Codex atlas (8×9 grid of 192×208 cells). The result is a valid spritesheet you keep — and could `petdex submit`.
 
 ### Image backend
 
@@ -121,7 +121,7 @@ Generation uses the active [image-generation provider](./image-generation.md), b
 
 - Resolution order prefers Nous Portal → OpenAI → OpenRouter.
 - If no reference-capable backend is configured, generation surfaces an actionable error pointing you to `hermes tools` → Image Generation. (Installing/adopting existing gallery companions needs no image backend.)
-- Override the backend with the `HERMES_COMPANION_IMAGE_PROVIDER` env var (e.g. `HERMES_COMPANION_IMAGE_PROVIDER=openrouter`).
+- Override the backend with the `HERMES_PET_IMAGE_PROVIDER` env var (e.g. `HERMES_PET_IMAGE_PROVIDER=openrouter`).
 
 ## Desktop app
 
@@ -226,11 +226,11 @@ Common gotchas:
 
 - A companion only shows once one is **installed AND selected** (`enabled: true`).
 - Inside a pipe/redirect (no TTY), terminal rendering is disabled by design.
-- The companiondex npm CLI installs to `~/.codex/companions`; Hermes uses its own
-  agent-scoped `<HERMES_HOME>/companions/` instead — install through `hermes companions`.
+- The petdex npm CLI installs to `~/.codex/pets`; Hermes uses its own
+  agent-scoped `<HERMES_HOME>/pets/` instead — install through `hermes companions`.
 
 ## See also
 
 - The [`hermes-agent` skill](../skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md)
   lets the agent install and switch companions for you on request (see its
-  `references/companiondex.md`).
+  `references/petdex.md`).

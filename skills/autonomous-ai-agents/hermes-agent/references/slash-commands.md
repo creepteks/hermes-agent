@@ -60,7 +60,7 @@ it. New commands land often; `/help` in-session is always authoritative.
 /bundles                 List skill bundles (/<name> loads several skills)
 /learn <source>          Learn a reusable skill from dirs/URLs/this chat
 /memory [pending|approve|reject] Review pending memory writes / approval gate
-/companion [toggle|list|<slug>] Companiondex mascot control (CLI)
+/companion [toggle|list|<slug>] Petdex mascot control (CLI)
 /companion hatch <description> Generate a new companion from a description (CLI)
 /cron [sub]              Manage scheduled tasks (CLI)
 /suggestions (/suggest)  Review suggested automations

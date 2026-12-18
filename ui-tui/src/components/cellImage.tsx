@@ -19,7 +19,7 @@ const hex = (r: number, g: number, b: number) =>
     .join('')}`
 
 /**
- * Renders a cell grid (a companiondex frame, an inline image) as truecolor
+ * Renders a cell grid (a petdex frame, an inline image) as truecolor
  * half-blocks using native Ink color props (no raw ANSI, so width measurement
  * stays correct). The engine (`agent/terminal_image.py`) does the decode +
  * downscale; this is a thin painter.

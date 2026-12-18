@@ -1,20 +1,20 @@
-# Companiondex — Animated Companion Mascots
+# Petdex — Animated Companion Mascots
 
 Browse, install, and select animated "companion" mascots from the public
-[companiondex](https://github.com/crafter-station/companiondex) gallery. An installed companion
+[petdex](https://github.com/crafter-station/petdex) gallery. An installed companion
 reacts to agent activity (idle, running a tool, reviewing, error, done) across
 the Hermes CLI, TUI, and desktop app. This skill drives the `hermes companions` CLI
 and the `display.companion` config — it does not generate sprites.
 
 ## When to Use
 
-- The user wants a desktop/terminal mascot or asks about "companions" / companiondex.
+- The user wants a desktop/terminal mascot or asks about "companions" / petdex.
 - The user wants to change, preview, or disable the active companion.
 - Diagnosing why a companion isn't showing (terminal graphics support, config).
 
 ## Prerequisites
 
-- Network access to `companiondex.dev` for the gallery/manifest (read-only, no auth).
+- Network access to `petdex.dev` for the gallery/manifest (read-only, no auth).
 - Pillow (a core Hermes dependency) for sprite decoding — already installed.
 - For full-fidelity terminal rendering: a graphics-capable terminal (kitty,
   Ghostty, WezTerm, iTerm2, or sixel). Otherwise a truecolor Unicode
@@ -46,7 +46,7 @@ Use the `terminal` tool to run `hermes companions <subcommand>`.
 4. Confirm setup: `hermes companions doctor` — shows the resolved companion, configured
    render mode, detected terminal graphics protocol, and effective mode.
 
-Companions install into `<HERMES_HOME>/companions/<slug>/` (profile-aware). Selecting a companion
+Companions install into `<HERMES_HOME>/pets/<slug>/` (profile-aware). Selecting a companion
 writes `display.companion.slug` + `display.companion.enabled` to `config.yaml`.
 
 ## Configuration
@@ -66,8 +66,8 @@ Under `display.companion` in `config.yaml`:
 
 - A companion only shows once one is installed AND selected (`enabled: true`).
 - Inside a pipe/redirect (no TTY) terminal rendering is disabled by design.
-- The companiondex npm CLI installs to `~/.codex/companions`; Hermes uses its own
-  profile-scoped `<HERMES_HOME>/companions/` instead — install through `hermes companions`.
+- The petdex npm CLI installs to `~/.codex/pets`; Hermes uses its own
+  profile-scoped `<HERMES_HOME>/pets/` instead — install through `hermes companions`.
 
 ## Verification
 

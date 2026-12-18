@@ -27,7 +27,7 @@ interface Gallery {
 }
 
 /**
- * Interactive companiondex picker overlay. Pulls the gallery via `companion.gallery`,
+ * Interactive petdex picker overlay. Pulls the gallery via `companion.gallery`,
  * filters as you type, and adopts the highlighted companion with `companion.select`
  * (install-on-demand). The mascot lights up live once `useCompanion` next polls —
  * no restart. This is the interactive sibling of the text `/companion <slug>` path.
@@ -61,7 +61,7 @@ export function CompanionPicker({ gw, maxWidth, onClose, t }: CompanionPickerPro
   const enabled = gallery?.enabled ?? false
   const active = gallery?.active ?? ''
 
-  // Rank by the signals companiondex gives us — active, then installed, then curated
+  // Rank by the signals petdex gives us — active, then installed, then curated
   // (its official set), then the rest — and hide the clawd placeholders.
   const view = useMemo(() => {
     const companions = (gallery?.companions ?? []).filter(p => !/^clawd(-|$)/i.test(p.slug))

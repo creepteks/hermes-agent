@@ -1222,7 +1222,7 @@ export const deOverrides = {
       companion: {
         title: 'Haustier',
         intro:
-          'Adoptieren Sie ein animiertes Companiondex-Maskottchen, das über der App schwebt und darauf reagiert, was Hermes gerade tut – es rennt, während Tools laufen, feiert bei Erfolg und schmollt bei Fehlern.',
+          'Adoptieren Sie ein animiertes Petdex-Maskottchen, das über der App schwebt und darauf reagiert, was Hermes gerade tut – es rennt, während Tools laufen, feiert bei Erfolg und schmollt bei Fehlern.',
         restartHint:
           'Haustiere erfordern einen kurzen Neustart – die laufende App wurde gestartet, bevor diese Funktion hinzugefügt wurde. Schließen Sie Hermes, öffnen Sie es erneut und kehren Sie dann hierher zurück.',
         scaleTitle: 'Größe',
@@ -1233,7 +1233,7 @@ export const deOverrides = {
         chooseDesc: 'Auswählen installiert eines (falls nötig) und macht es aktiv.',
         searchPlaceholder: 'Haustiere suchen…',
         unreachable:
-          'Die Companiondex-Galerie konnte nicht erreicht werden. Prüfen Sie Ihre Verbindung und öffnen Sie diese Seite erneut.',
+          'Die Petdex-Galerie konnte nicht erreicht werden. Prüfen Sie Ihre Verbindung und öffnen Sie diese Seite erneut.',
         noMatch: query => `Keine Haustiere passen zu „${query}“.`,
         installedTag: 'installiert',
         generatedTag: 'Generiert',
@@ -2917,8 +2917,8 @@ export const deOverrides = {
     companions: {
       title: 'Companions',
       placeholder: 'Companions suchen…',
-      loading: 'Companiondex-Galerie wird geladen…',
-      error: 'Die Companiondex-Galerie konnte nicht erreicht werden.',
+      loading: 'Petdex-Galerie wird geladen…',
+      error: 'Die Petdex-Galerie konnte nicht erreicht werden.',
       staleBackend: 'Starten Sie Hermes neu, um Companions zu verwenden – das Backend ist älter als diese Funktion.',
       empty: 'Keine passenden Companions.',
       turnOff: 'Ausschalten',
@@ -4204,7 +4204,7 @@ export const deOverrides = {
       '/tools': 'Tools verwalten: /tools [list|disable|enable] [name...]',
       '/memory': 'Ausstehende Gedächtnis-Schreibvorgänge prüfen / Genehmigungssperre umschalten',
       '/bundles': 'Skill-Bundles auflisten (Aliasse /<name> für mehrere Skills)',
-      '/companion': 'Ein Companiondex-Maskottchen umschalten oder adoptieren (/companion, /companion list, /companion boba)',
+      '/companion': 'Ein Petdex-Maskottchen umschalten oder adoptieren (/companion, /companion list, /companion boba)',
       '/hatch': 'Ein neues Haustier erzeugen (öffnet den Generator)',
       '/learn':
         'Einen wiederverwendbaren Skill aus allem lernen, was Sie beschreiben (Ordner, URLs, dieser Chat, Notizen)',

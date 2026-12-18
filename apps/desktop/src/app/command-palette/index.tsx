@@ -1155,7 +1155,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
           {
             icon: PawPrint,
             id: 'appearance-companions',
-            keywords: ['companion', 'companiondex', 'mascot', 'companions', '/companion', 'paw'],
+            keywords: ['companion', 'petdex', 'mascot', 'companions', '/companion', 'paw'],
             label: cc.companions.title,
             to: 'companions'
           },
@@ -1628,7 +1628,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
           }
         ]
       },
-      // Server-driven page: browse companiondex gallery, adopt/switch, toggle off.
+      // Server-driven page: browse petdex gallery, adopt/switch, toggle off.
       companions: {
         title: t.commandCenter.companions.title,
         placeholder: t.commandCenter.companions.placeholder,

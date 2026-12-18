@@ -28,8 +28,8 @@ export const zhHantCommandCenter = {
     companions: {
       title: '寵物',
       placeholder: '搜尋寵物…',
-      loading: '正在載入 companiondex 畫廊…',
-      error: '無法連線至 companiondex 畫廊。',
+      loading: '正在載入 petdex 畫廊…',
+      error: '無法連線至 petdex 畫廊。',
       staleBackend: '請重新啟動 Hermes 以使用寵物功能。',
       empty: '沒有符合的寵物。',
       turnOff: '關閉',

@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Lys vaardigheidsbundels (aliasse /<name> vir meerdere vaardighede)"
   companion:
-    description: "Wissel of neem 'n companiondex-gelukbringer aan (/companion, /companion list, /companion <slug>)"
+    description: "Wissel of neem 'n petdex-gelukbringer aan (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Leer 'n herbruikbare vaardigheid uit enigiets wat jy beskryf (gidse, URL's, hierdie geselsie, notas)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Troeteldier weggesit."
       usage_scale: "(o_o) Gebruik: /companion scale <faktor>  (bv. /companion scale 0.5)"
       scale_set: "(^_^) Troeteldierskaal → {scale}."
-      fetching: "(o_o) Haal '{name}' uit die companiondex…"
+      fetching: "(o_o) Haal '{name}' uit die petdex…"
       adopt_failed: "(x_x) Kon nie '{name}' aanneem nie: {error}"
       error: "(x_x) {error}"
     diff:

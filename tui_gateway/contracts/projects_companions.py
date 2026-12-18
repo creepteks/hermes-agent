@@ -432,7 +432,7 @@ class CompanionGalleryResult(Result):
 
 
 method("companion.gallery", params=CompanionGalleryParams, result=CompanionGalleryResult,
-       doc="Companiondex gallery + local install state (installed-only offline); localOnly skips the remote manifest.")
+       doc="Petdex gallery + local install state (installed-only offline); localOnly skips the remote manifest.")
 
 
 class CompanionSlugParams(ProfileParams):

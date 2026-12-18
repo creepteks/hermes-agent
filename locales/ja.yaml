@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "スキルバンドルを一覧表示（複数スキルのエイリアス /<name>）"
   companion:
-    description: "companiondex マスコットを切り替えまたは迎える（/companion、/companion list、/companion <slug>）"
+    description: "petdex マスコットを切り替えまたは迎える（/companion、/companion list、/companion <slug>）"
   learn:
     description: "説明したもの（ディレクトリ、URL、このチャット、メモ）から再利用可能なスキルを学習"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ ペットをしまいました。"
       usage_scale: "(o_o) 使い方: /companion scale <倍率>  (例: /companion scale 0.5)"
       scale_set: "(^_^) ペットの倍率 → {scale}。"
-      fetching: "(o_o) companiondex から '{name}' を取得中…"
+      fetching: "(o_o) petdex から '{name}' を取得中…"
       adopt_failed: "(x_x) '{name}' を引き取れませんでした: {error}"
       error: "(x_x) {error}"
     diff:

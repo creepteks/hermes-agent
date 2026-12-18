@@ -52,7 +52,7 @@ function useDevicePixelRatio(): number {
   return ratio
 }
 
-// Mirrors agent.companion.constants.CODEX_STATE_ROWS (Companiondex current taxonomy).
+// Mirrors agent.companion.constants.CODEX_STATE_ROWS (Petdex current taxonomy).
 export const DEFAULT_STATE_ROWS = [
   'idle',
   'running-right',
@@ -148,7 +148,7 @@ interface CompanionSpriteProps {
 }
 
 /**
- * Canvas renderer for a companiondex spritesheet — the one piece that must be
+ * Canvas renderer for a petdex spritesheet — the one piece that must be
  * TypeScript (the engine's decode/encode is Python). Draws the row matching the
  * live `$companionState`, stepping `framesPerState` frames across a `loopMs` loop.
  *
@@ -369,7 +369,7 @@ function CompanionSpriteImpl({ info, zoom = 1, stateOverride, rowOverride, pause
         const sx = frame * frameW
         const sy = row * frameH
         ctx.clearRect(0, 0, canvas.width, canvas.height)
-        // Smooth (bicubic) upscale: companiondex sheets are illustration art, not
+        // Smooth (bicubic) upscale: petdex sheets are illustration art, not
         // pixel art — nearest-neighbour makes zoomed frames look blocky.
         ctx.imageSmoothingEnabled = true
         ctx.imageSmoothingQuality = 'high'

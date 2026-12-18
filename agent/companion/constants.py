@@ -1,6 +1,6 @@
 """Companion sprite geometry + animation-state taxonomy.
 
-Common companiondex/Codex companion geometry. ``companion.json`` usually only carries
+Common petdex/Codex companion geometry. ``pet.json`` usually only carries
 ``id``/``displayName``/``description``/``spritesheetPath``; row taxonomy is
 inferred from the atlas shape so Hermes renders both legacy 8-row sheets and
 current 9-row Codex sheets.
@@ -10,17 +10,17 @@ from __future__ import annotations
 
 from enum import Enum
 
-# Frame geometry (pixels). Codex/companiondex sheets are 8 cols x 9 rows (1536x1872);
+# Frame geometry (pixels). Codex/petdex sheets are 8 cols x 9 rows (1536x1872);
 # older sheets 9 x 8 (1728x1664). Renderers derive taxonomy/columns from the sheet.
 FRAME_W = 192
 FRAME_H = 208
-# Frames stepped per state (companiondex CSS ``steps(6)``); extra physical columns are ignored.
+# Frames stepped per state (petdex CSS ``steps(6)``); extra physical columns are ignored.
 FRAMES_PER_STATE = 6
-LOOP_MS = 1100  # full-loop duration for one state, ms (companiondex default)
+LOOP_MS = 1100  # full-loop duration for one state, ms (petdex default)
 
 # ``display.companion.scale`` is the single master scalar: the desktop canvas multiplies
 # native pixels by it and every terminal surface derives its column width from it
-# (:func:`cols_for_scale`). companiondex clients render at 0.7; we default smaller so the
+# (:func:`cols_for_scale`). petdex clients render at 0.7; we default smaller so the
 # mascot stays a glanceable corner sprite (half-blocks clamp to ``UNICODE_MIN_COLS``).
 DEFAULT_SCALE = 0.33
 # User-settable bounds (``/companion scale``, desktop slider): floor keeps the companion
@@ -65,10 +65,10 @@ class CompanionState(str, Enum):
     WAITING = "waiting"
 
 
-# Legacy Hermes/companiondex row order (top -> bottom) for the older 8-row, 9-column atlas.
+# Legacy Hermes/petdex row order (top -> bottom) for the older 8-row, 9-column atlas.
 LEGACY_STATE_ROWS: list[str] = ["idle", "wave", "run", "failed", "review", "jump", "extra1", "extra2"]
 
-# Current Companiondex row order (top -> bottom) for 1536x1872 atlases (8 cols x 9 rows).
+# Current Petdex row order (top -> bottom) for 1536x1872 atlases (8 cols x 9 rows).
 CODEX_STATE_ROWS: list[str] = ["idle", "running-right", "running-left", "waving", "jumping", "failed", "waiting", "running", "review"]
 
 # Default for callers without a sheet: generated companions and the Codex contract use 9 rows.

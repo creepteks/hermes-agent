@@ -1440,7 +1440,7 @@ export function ContribWiring({ children }: { children: ReactNode }) {
           so a dead system-browser click is never silent. */}
         <ExternalOpenFailedDialog />
 
-        {/* Companiondex floating mascot — renders nothing unless installed + enabled.
+        {/* Petdex floating mascot — renders nothing unless installed + enabled.
           Never in the HUD: that window is the chat bar and nothing else. */}
         {!isHudWindow() && !isBrowserWindow() && <FloatingCompanion />}
 

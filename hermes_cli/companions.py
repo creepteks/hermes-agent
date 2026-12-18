@@ -42,7 +42,7 @@ def _cmd_list(args) -> int:
     shown = entries[:limit] if limit > 0 else entries
     installed = {p.slug for p in store.installed_companions()}
 
-    print(f"companiondex gallery — {len(entries)} companion(s){' matching ' + repr(query) if query else ''}:")
+    print(f"petdex gallery — {len(entries)} companion(s){' matching ' + repr(query) if query else ''}:")
     for entry in shown:
         mark = "✓" if entry.slug in installed else " "
         print(f"  {mark} {entry.slug:<28} {entry.display_name}  ({entry.kind})")
@@ -219,7 +219,7 @@ def _cmd_doctor(args) -> int:
     companions = store.installed_companions()
     active = store.resolve_active_companion(configured_slug)
 
-    print("companiondex doctor")
+    print("petdex doctor")
     print(f"  companions dir:        {store.companions_dir()}")
     print(f"  installed:       {len(companions)} ({', '.join(p.slug for p in companions) or 'none'})")
     print(f"  display.companion.enabled:     {enabled}")
@@ -332,19 +332,19 @@ def toggle_companion_display() -> tuple[bool, str | None, str | None]:
 
 
 def print_companion_gallery(*, limit: int = 20) -> None:
-    """Print a slice of the public companiondex gallery (CLI/TUI text fallback)."""
+    """Print a slice of the public petdex gallery (CLI/TUI text fallback)."""
     from agent.companion import store
     from agent.companion.manifest import ManifestError, fetch_manifest
 
     try:
         entries = fetch_manifest()
     except ManifestError as exc:
-        print(f"(._.) Couldn't reach the companiondex gallery: {exc}")
+        print(f"(._.) Couldn't reach the petdex gallery: {exc}")
         return
 
     installed = {p.slug for p in store.installed_companions()}
     shown = entries[:limit] if limit > 0 else entries
-    print(f"(^o^)/ companiondex gallery — first {len(shown)} of {len(entries)}:")
+    print(f"(^o^)/ petdex gallery — first {len(shown)} of {len(entries)}:")
     for entry in shown:
         mark = "●" if entry.slug in installed else "○"
         print(f"  {mark} {entry.slug:<24} {entry.display_name}")
@@ -384,7 +384,7 @@ def _interactive_pick(companions) -> str:
 
 # (name, help, handler, [((flags...), add_argument kwargs), ...]) — registration order is menu order.
 _SUBCOMMANDS = (
-    ("list", "Browse the companiondex gallery", _cmd_list, (
+    ("list", "Browse the petdex gallery", _cmd_list, (
         (("query",), dict(nargs="?", default="", help="Filter by slug/name substring")),
         (("--installed",), dict(action="store_true", help="Only show installed companions")),
         (("--limit",), dict(type=int, default=40, help="Max rows (0 = all)")),

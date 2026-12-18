@@ -231,7 +231,7 @@ export const frRedesign: RedesignOverlay = {
       themeProfileNote: profile => `Enregistré pour l’agent ${profile} — chaque agent conserve son propre thème.`,
       companion: {
         intro:
-          'Adoptez une mascotte companiondex animée qui flotte au-dessus de l’application et réagit aux actions de l’agent — court pendant l’exécution des outils, fête les réussites, boude les erreurs.'
+          'Adoptez une mascotte petdex animée qui flotte au-dessus de l’application et réagit aux actions de l’agent — court pendant l’exécution des outils, fête les réussites, boude les erreurs.'
       },
       sessionDensityTitle: 'Densité de la liste des discussions',
       sessionDensityDesc:

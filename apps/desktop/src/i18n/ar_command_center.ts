@@ -28,8 +28,8 @@ export const arCommandCenter = {
     companions: {
       title: 'الحيوانات الأليفة',
       placeholder: 'البحث في الحيوانات الأليفة...',
-      loading: 'جار تحميل معرض companiondex...',
-      error: 'تعذّر الوصول إلى معرض companiondex.',
+      loading: 'جار تحميل معرض petdex...',
+      error: 'تعذّر الوصول إلى معرض petdex.',
       staleBackend: 'أعد تشغيل Hermes لاستخدام الحيوانات الأليفة — الخادم الخلفي أقدم من هذه الميزة.',
       empty: 'لا توجد حيوانات أليفة مطابقة.',
       turnOff: 'إيقاف التشغيل',

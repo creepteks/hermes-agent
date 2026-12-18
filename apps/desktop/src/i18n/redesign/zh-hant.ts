@@ -162,7 +162,7 @@ export const zhHantRedesign: RedesignOverlay = {
       resumeLastSessionDesc: '開啟後，應用冷啟動時重新打開最近的對話。關閉則始終從空白新對話開始。',
       companion: {
         intro:
-          '領養一隻懸浮在應用上的 companiondex 動畫寵物，它會根據智慧體的狀態做出反應——工具執行時奔跑、成功時歡呼、出錯時沮喪。'
+          '領養一隻懸浮在應用上的 petdex 動畫寵物，它會根據智慧體的狀態做出反應——工具執行時奔跑、成功時歡呼、出錯時沮喪。'
       }
     },
     uninstallSection: {

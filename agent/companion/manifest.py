@@ -1,8 +1,9 @@
-"""Fetch the public companiondex manifest.
+"""Fetch the public petdex manifest.
 
-``https://companiondex.dev/api/manifest`` 307-redirects to a JSON document on R2:
-``{"generatedAt", "total", "companions": [{"slug", "displayName", "kind",
-"submittedBy", "spritesheetUrl", "companionJsonUrl", "zipUrl"}, ...]}``.
+``https://petdex.dev/api/manifest`` 307-redirects to a JSON document on R2:
+``{"generatedAt", "total", "pets": [{"slug", "displayName", "kind",
+"submittedBy", "spritesheetUrl", "petJsonUrl", "zipUrl"}, ...]}``.
+That is the Petdex service's own schema: Hermes calls these companions, the gallery calls them pets.
 Read-only and unauthenticated; no credentials involved.
 """
 
@@ -15,7 +16,7 @@ from dataclasses import dataclass
 
 logger = logging.getLogger(__name__)
 
-MANIFEST_URL = "https://companiondex.dev/api/manifest"
+MANIFEST_URL = "https://petdex.dev/api/manifest"
 
 _DEFAULT_TIMEOUT = 10.0
 
@@ -58,11 +59,11 @@ def prefetch(*, timeout: float = _DEFAULT_TIMEOUT) -> None:
         try:
             fetch_manifest(timeout=timeout)
         except Exception as exc:
-            logger.debug("companiondex manifest prefetch failed: %s", exc)
+            logger.debug("petdex manifest prefetch failed: %s", exc)
         finally:
             _prefetching = False
 
-    threading.Thread(target=_run, name="companiondex-prefetch", daemon=True).start()
+    threading.Thread(target=_run, name="petdex-prefetch", daemon=True).start()
 
 
 @dataclass(frozen=True)
@@ -74,7 +75,7 @@ class ManifestEntry:
     kind: str
     submitted_by: str
     spritesheet_url: str
-    companion_json_url: str
+    pet_json_url: str
     zip_url: str
 
     @classmethod
@@ -82,10 +83,10 @@ class ManifestEntry:
         return cls(
             slug=str(data.get("slug", "")).strip(),
             display_name=str(data.get("displayName", "") or data.get("slug", "")),
-            kind=str(data.get("kind", "") or "companion"),
+            kind=str(data.get("kind", "") or "pet"),
             submitted_by=str(data.get("submittedBy", "") or ""),
             spritesheet_url=str(data.get("spritesheetUrl", "") or ""),
-            companion_json_url=str(data.get("companionJsonUrl", "") or ""),
+            pet_json_url=str(data.get("petJsonUrl", "") or ""),
             zip_url=str(data.get("zipUrl", "") or ""),
         )
 
@@ -102,23 +103,23 @@ def fetch_manifest(*, timeout: float = _DEFAULT_TIMEOUT, force: bool = False) ->
     try:
         import httpx
     except ImportError as exc:  # pragma: no cover - httpx is a core dep
-        raise ManifestError("httpx is required to fetch the companiondex manifest") from exc
+        raise ManifestError("httpx is required to fetch the petdex manifest") from exc
     try:
         from utils.url_safety import create_ssrf_safe_client, is_safe_url
 
         if not is_safe_url(MANIFEST_URL):
             raise ManifestError(f"Companion manifest URL failed the SSRF safety check: {MANIFEST_URL}")
         with create_ssrf_safe_client(timeout=timeout, follow_redirects=True) as client:
-            resp = client.get(MANIFEST_URL, headers={"User-Agent": "hermes-agent-companiondex"})
+            resp = client.get(MANIFEST_URL, headers={"User-Agent": "hermes-agent-petdex"})
         resp.raise_for_status()
         payload = resp.json()
     except Exception as exc:
-        raise ManifestError(f"could not fetch companiondex manifest: {exc}") from exc
+        raise ManifestError(f"could not fetch petdex manifest: {exc}") from exc
 
-    companions = payload.get("companions") if isinstance(payload, dict) else None
-    if not isinstance(companions, list):
-        raise ManifestError("companiondex manifest had no 'companions' array")
-    parsed = (ManifestEntry.from_dict(raw) for raw in companions if isinstance(raw, dict))
+    pets = payload.get("pets") if isinstance(payload, dict) else None
+    if not isinstance(pets, list):
+        raise ManifestError("petdex manifest had no 'pets' array")
+    parsed = (ManifestEntry.from_dict(raw) for raw in pets if isinstance(raw, dict))
     entries = [entry for entry in parsed if entry.slug and entry.spritesheet_url]
     _cache = (time.monotonic(), entries)
     return entries

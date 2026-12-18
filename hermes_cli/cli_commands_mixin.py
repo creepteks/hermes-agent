@@ -946,7 +946,7 @@ class CLICommandsMixin(CLICommandsSessionToolsMixin, CLIHandoffMixin):
                 f"  \"{_ellipsize(personality_prompt, 60)}\"")
 
     def _handle_companion_command(self, cmd: str):
-        """Handle /companion [toggle|list|scale <n>|off|hatch <description>|<slug>] — the companiondex mascot. Writes
+        """Handle /companion [toggle|list|scale <n>|off|hatch <description>|<slug>] — the petdex mascot. Writes
         ``display.companion.*`` to config; companion surfaces pick it up on their next poll."""
         from agent.companion import store
         from agent.companion.manifest import ManifestError
@@ -981,7 +981,7 @@ class CLICommandsMixin(CLICommandsSessionToolsMixin, CLIHandoffMixin):
             print(_t("companion.is_out", name=companion.display_name))
 
     def _handle_hatch_command(self, cmd: str):
-        """Generate ("hatch") a new companiondex companion from a description: base look, one animation row
+        """Generate ("hatch") a new petdex companion from a description: base look, one animation row
         per state, spritesheet, then adopt. Progress streams inline (~a minute of image calls).
         The desktop app opens a richer overlay for this command instead."""
         from agent.companion import store

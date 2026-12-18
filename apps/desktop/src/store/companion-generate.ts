@@ -617,7 +617,7 @@ export async function adoptHatched(request: GatewayRequest, name?: string): Prom
     }
 
     // companion.select already set the active mascot (disk + config). Reflect it
-    // locally — no remote companiondex manifest fetch — and close immediately.
+    // locally — no remote petdex manifest fetch — and close immediately.
     resetCompanionGen()
     void applyAdoptedCompanion(request, result.slug, result.displayName)
 

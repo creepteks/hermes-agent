@@ -959,7 +959,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "status_bar": {
             "fields": [],
         },
-        # Companiondex animated mascot (github.com/crafter-station/companiondex): cosmetic sprite across
+        # Petdex animated mascot (github.com/crafter-station/petdex): cosmetic sprite across
         # CLI/TUI/desktop, managed with `hermes companions`. No effect on prompt caching.
         "companion": {
             "enabled": False,

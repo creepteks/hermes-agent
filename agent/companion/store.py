@@ -1,9 +1,13 @@
 """On-disk companion store — install / list / resolve companions.
 
-Companions live under ``get_hermes_home()/companions/<slug>/`` (profile-scoped; NOT companiondex's
-``~/.codex/companions``, which its CLI owns): ``companion.json`` ({id, displayName,
+Companions live under ``get_hermes_home()/pets/<slug>/`` (profile-scoped; NOT petdex's
+``~/.codex/pets``, which its CLI owns): ``pet.json`` ({id, displayName,
 description, spritesheetPath}) plus ``spritesheet.webp`` (or .png). The active
 companion comes from the caller-supplied ``display.companion.slug`` (no config loader here).
+
+The directory and ``pet.json`` keep their pre-rename names on purpose: ``pet.json`` is the
+Petdex/Codex package format, and keeping the directory means existing installs need no move and an
+older Hermes on the same home (a downgrade, or a backend that has not updated yet) still sees them.
 """
 
 from __future__ import annotations
@@ -25,7 +29,7 @@ from hermes_constants import get_hermes_home
 logger = logging.getLogger(__name__)
 
 _DOWNLOAD_TIMEOUT = 60.0
-_HTTP_HEADERS = {"User-Agent": "hermes-agent-companiondex"}
+_HTTP_HEADERS = {"User-Agent": "hermes-agent-petdex"}
 _THUMB_FRAME_W = 192
 _THUMB_FRAME_H = 208
 _THUMB_W = 96  # rendered ~40px; 2x+ keeps it crisp on HiDPI
@@ -44,7 +48,7 @@ class InstalledCompanion:
     description: str
     directory: Path
     spritesheet: Path
-    created_by: str = ""  # "generator" for companions hatched locally; "" for companiondex installs
+    created_by: str = ""  # "generator" for companions hatched locally; "" for petdex installs
 
     @property
     def exists(self) -> bool:
@@ -61,30 +65,30 @@ def _ensure_dir(path: Path) -> Path:
 
 
 def companions_dir() -> Path:
-    """Return the profile-scoped companions directory (created on demand)."""
-    return _ensure_dir(get_hermes_home() / "companions")
+    """Return the profile-scoped companions directory, ``<HERMES_HOME>/pets`` (created on demand)."""
+    return _ensure_dir(get_hermes_home() / "pets")
 
 
 def _thumb_path(slug: str) -> Path:
-    """Cached thumbnail for *slug* (lives OUTSIDE the companion dir, under ``companions/.thumbs/``)."""
+    """Cached thumbnail for *slug* (lives OUTSIDE the companion dir, under ``pets/.thumbs/``)."""
     return _ensure_dir(companions_dir() / ".thumbs") / f"{slug}.png"
 
 
-def _read_companion_json(directory: Path) -> dict:
-    companion_json = directory / "companion.json"
+def _read_pet_json(directory: Path) -> dict:
+    pet_json = directory / "pet.json"
     try:
-        return json.loads(companion_json.read_text(encoding="utf-8-sig")) if companion_json.is_file() else {}
+        return json.loads(pet_json.read_text(encoding="utf-8-sig")) if pet_json.is_file() else {}
     except (OSError, ValueError) as exc:
-        logger.debug("unreadable companion.json in %s: %s", directory, exc)
+        logger.debug("unreadable pet.json in %s: %s", directory, exc)
         return {}
 
 
-def _write_companion_json(directory: Path, meta: dict) -> None:
-    (directory / "companion.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+def _write_pet_json(directory: Path, meta: dict) -> None:
+    (directory / "pet.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
 def _resolve_spritesheet(directory: Path, meta: dict) -> Path:
-    """Honor ``spritesheetPath``, else probe conventional names (incl. companiondex R2's ``sprite.webp``)."""
+    """Honor ``spritesheetPath``, else probe conventional names (incl. petdex R2's ``sprite.webp``)."""
     declared = str(meta.get("spritesheetPath", "") or "").strip()
     names = ([declared] if declared else []) + ["spritesheet.webp", "spritesheet.png", "sprite.webp", "sprite.png"]
     return next((directory / n for n in names if (directory / n).is_file()), directory / "spritesheet.webp")  # stable default
@@ -100,7 +104,7 @@ def load_companion(slug: str) -> InstalledCompanion | None:
     """Return the :class:`InstalledCompanion` for *slug*, or ``None`` if absent."""
     if not (slug := _safe_slug(slug)) or not (directory := companions_dir() / slug).is_dir():
         return None
-    meta = _read_companion_json(directory)
+    meta = _read_pet_json(directory)
     name, desc, by = (str(meta.get(k, "") or d) for k, d in (("displayName", slug), ("description", ""), ("createdBy", "")))
     return InstalledCompanion(slug, name, desc, directory, _resolve_spritesheet(directory, meta), by)
 
@@ -137,29 +141,29 @@ def install_companion(slug: str, *, force: bool = False, timeout: float = _DOWNL
         return existing
     entry = find_entry(slug, timeout=timeout)
     if entry is None:
-        raise CompanionStoreError(f"companion '{slug}' is not in the companiondex manifest")
+        raise CompanionStoreError(f"companion '{slug}' is not in the petdex manifest")
     # Host-pin asset URLs so a compromised/spoofed manifest can't redirect the
     # download to an arbitrary host (matches thumbnail_png).
-    if not _is_companiondex_host(entry.spritesheet_url):
-        raise CompanionStoreError(f"refusing non-companiondex spritesheet host for '{slug}'")
+    if not _is_petdex_host(entry.spritesheet_url):
+        raise CompanionStoreError(f"refusing non-petdex spritesheet host for '{slug}'")
 
     directory = _ensure_dir(companions_dir() / slug)
     sprite_ext = ".png" if entry.spritesheet_url.lower().split("?")[0].endswith(".png") else ".webp"
     sprite_path = directory / f"spritesheet{sprite_ext}"
     _download(entry.spritesheet_url, sprite_path, timeout=timeout)
 
-    # Prefer the upstream companion.json; else synthesize one so the layout is self-describing.
+    # Prefer the upstream pet.json; else synthesize one so the layout is self-describing.
     meta: dict = {}
-    if entry.companion_json_url and _is_companiondex_host(entry.companion_json_url):
+    if entry.pet_json_url and _is_petdex_host(entry.pet_json_url):
         try:
-            meta = data if isinstance(data := _http_get(entry.companion_json_url, timeout).json(), dict) else {}
+            meta = data if isinstance(data := _http_get(entry.pet_json_url, timeout).json(), dict) else {}
         except Exception as exc:  # health: allow BLE001 -- blind catch carried over unchanged from the pre-rename pet code (upstream debt, only the unit name changed)
-            logger.debug("companion.json fetch failed for %s: %s", slug, exc)
+            logger.debug("pet.json fetch failed for %s: %s", slug, exc)
     meta = meta or {"id": slug, "displayName": entry.display_name, "description": ""}
-    meta["spritesheetPath"] = sprite_path.name  # key order matters: companion.json is written verbatim
+    meta["spritesheetPath"] = sprite_path.name  # key order matters: pet.json is written verbatim
     meta.setdefault("id", slug)
     meta.setdefault("displayName", entry.display_name)
-    _write_companion_json(directory, meta)
+    _write_pet_json(directory, meta)
     companion = _usable_companion(slug, f"install of '{slug}' did not produce a spritesheet")
     assert companion is not None
     return companion
@@ -195,7 +199,7 @@ def register_local_companion(spritesheet, *, slug: str, display_name: str = "", 
     except Exception as exc:
         raise CompanionStoreError(f"could not write spritesheet for '{slug}': {exc}") from exc
     meta = {"id": slug, "displayName": display_name or slug, "description": description or "", "spritesheetPath": sprite_path.name}
-    _write_companion_json(directory, {**meta, "createdBy": "generator"})
+    _write_pet_json(directory, {**meta, "createdBy": "generator"})
     companion = _usable_companion(slug, f"register of generated companion '{slug}' did not produce a spritesheet")
     assert companion is not None
     return companion
@@ -220,19 +224,19 @@ def export_companion(slug: str) -> tuple[str, bytes]:
     return f"{directory.name}.zip", buf.getvalue()
 
 
-def _is_companiondex_host(url: str) -> bool:
-    """True only for companiondex.dev hosts — bounds server-side fetch (anti-SSRF)."""
+def _is_petdex_host(url: str) -> bool:
+    """True only for petdex.dev hosts — bounds server-side fetch (anti-SSRF)."""
     try:
         host = (urlparse(url).hostname or "").lower()
     except ValueError:
         return False
-    return host == "companiondex.dev" or host.endswith(".companiondex.dev")
+    return host == "petdex.dev" or host.endswith(".petdex.dev")
 
 
 def thumbnail_png(slug: str, *, source_url: str = "", timeout: float = 30.0) -> bytes | None:
     """Small idle-frame (top-left cell) PNG for *slug*, cached on disk; ``None`` on any failure.
 
-    Source: the installed sheet, else *source_url* only when companiondex-hosted (the gateway
+    Source: the installed sheet, else *source_url* only when petdex-hosted (the gateway
     never fetches arbitrary client URLs). Server-side so it rides the authenticated
     gateway as a same-origin data URL, sidestepping CSP/hotlink limits.
     """
@@ -245,7 +249,7 @@ def thumbnail_png(slug: str, *, source_url: str = "", timeout: float = 30.0) -> 
     if companion := _usable_companion(slug):
         with contextlib.suppress(OSError):
             sheet_bytes = companion.spritesheet.read_bytes()
-    if sheet_bytes is None and source_url and _is_companiondex_host(source_url):
+    if sheet_bytes is None and source_url and _is_petdex_host(source_url):
         try:
             sheet_bytes = _http_get(source_url, timeout).content
         except Exception as exc:
@@ -290,9 +294,9 @@ def rename_companion(slug: str, display_name: str) -> str | None:
     slug = _safe_slug(slug)
     display_name = (display_name or "").strip()
     directory = companions_dir() / slug
-    if not slug or not display_name or not (directory / "companion.json").is_file():
+    if not slug or not display_name or not (directory / "pet.json").is_file():
         return None
-    meta = _read_companion_json(directory)
+    meta = _read_pet_json(directory)
     meta = meta if isinstance(meta, dict) else {}
     meta["displayName"] = display_name
     new_slug = slug
@@ -305,14 +309,14 @@ def rename_companion(slug: str, display_name: str) -> str | None:
             directory = companions_dir() / desired
             new_slug = meta["id"] = desired
     try:
-        _write_companion_json(directory, meta)
+        _write_pet_json(directory, meta)
     except OSError:
         return None
     return new_slug
 
 
 def _http_get(url: str, timeout: float):
-    """GET *url* with the companiondex UA, following redirects; raises on HTTP errors.
+    """GET *url* with the petdex UA, following redirects; raises on HTTP errors.
     Manifest-derived URLs are remote-party-controlled — SSRF-checked first."""
     from utils.url_safety import create_ssrf_safe_client, is_safe_url
 

@@ -334,7 +334,7 @@ const DESKTOP_COMMAND_SPECS: readonly DesktopCommandSpec[] = [
   },
   {
     name: '/companion',
-    description: 'Toggle or adopt a companiondex mascot (/companion, /companion list, /companion boba)',
+    description: 'Toggle or adopt a petdex mascot (/companion, /companion list, /companion boba)',
     surface: action('companion'),
     argumentMode: 'options'
   },

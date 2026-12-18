@@ -2103,7 +2103,7 @@ class CLITuiMixin:
             content=FormattedTextControl(self._tui_spinner_text),
             height=self._tui_spinner_height,
             wrap_lines=True)
-        # Companiondex mascot — right-aligned Kitty placeholder or half-block sprite above the prompt;
+        # Petdex mascot — right-aligned Kitty placeholder or half-block sprite above the prompt;
         # height 0 when no companion is enabled. The animation thread queues virtual Kitty frames;
         # after_render writes them out-of-band while prompt_toolkit owns the placeholder grid.
         self._companion_widget = Window(

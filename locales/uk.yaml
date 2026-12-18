@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Перелічити набори навичок (псевдоніми /<name> для кількох навичок)"
   companion:
-    description: "Перемкнути або взяти улюбленця companiondex (/companion, /companion list, /companion <slug>)"
+    description: "Перемкнути або взяти улюбленця petdex (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Вивчити багаторазову навичку з будь-чого, що ви опишете (каталоги, URL, цей чат, нотатки)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Улюбленця сховано."
       usage_scale: "(o_o) Використання: /companion scale <factor>  (напр. /companion scale 0.5)"
       scale_set: "(^_^) Масштаб улюбленця → {scale}."
-      fetching: "(o_o) Отримуємо '{name}' з companiondex…"
+      fetching: "(o_o) Отримуємо '{name}' з petdex…"
       adopt_failed: "(x_x) Не вдалося прийняти '{name}': {error}"
       error: "(x_x) {error}"
     diff:

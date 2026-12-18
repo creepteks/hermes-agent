@@ -1650,7 +1650,7 @@ slash:
   bundles:
     description: "Показать бандлы навыков (псевдонимы /<имя> для нескольких навыков)"
   companion:
-    description: "Переключить или завести питомца-маскота companiondex (/companion, /companion list, /companion <slug>)"
+    description: "Переключить или завести питомца-маскота petdex (/companion, /companion list, /companion <slug>)"
   learn:
     description: "Освоить переиспользуемый навык из чего угодно (каталоги, URL, этот чат, заметки)"
   init:
@@ -2799,7 +2799,7 @@ cli:
       put_away: "(-_-)zzZ Питомец убран."
       usage_scale: "(o_o) Использование: /companion scale <множитель>  (например, /companion scale 0.5)"
       scale_set: "(^_^) Масштаб питомца → {scale}."
-      fetching: "(o_o) Загружаем «{name}» из companiondex…"
+      fetching: "(o_o) Загружаем «{name}» из petdex…"
       adopt_failed: "(x_x) Не удалось принять «{name}»: {error}"
       error: "(x_x) {error}"
     diff:

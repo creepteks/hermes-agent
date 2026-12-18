@@ -1157,7 +1157,7 @@ export const en: Translations = {
       companion: {
         title: 'Companion',
         intro:
-          'Adopt an animated companiondex mascot that floats over the app and reacts to what Hermes is doing — running while tools execute, celebrating on success, sulking on errors.',
+          'Adopt an animated petdex mascot that floats over the app and reacts to what Hermes is doing — running while tools execute, celebrating on success, sulking on errors.',
         restartHint:
           'Companions need a quick restart — the running app started before this feature was added. Quit and reopen Hermes, then come back here.',
         scaleTitle: 'Size',
@@ -1167,7 +1167,7 @@ export const en: Translations = {
         chooseTitle: 'Choose a companion',
         chooseDesc: 'Picking one installs it (if needed) and makes it active.',
         searchPlaceholder: 'Search companions…',
-        unreachable: "Couldn't reach the companiondex gallery. Check your connection and reopen this page.",
+        unreachable: "Couldn't reach the petdex gallery. Check your connection and reopen this page.",
         noMatch: query => `No companions match "${query}".`,
         installedTag: 'installed',
         generatedTag: 'Generated',
@@ -2479,8 +2479,8 @@ export const en: Translations = {
     companions: {
       title: 'Companions',
       placeholder: 'Search companions…',
-      loading: 'Loading companiondex gallery…',
-      error: 'Could not reach the companiondex gallery.',
+      loading: 'Loading petdex gallery…',
+      error: 'Could not reach the petdex gallery.',
       staleBackend: 'Restart Hermes to use companions — the backend predates this feature.',
       empty: 'No matching companions.',
       turnOff: 'Turn off',
@@ -3692,7 +3692,7 @@ export const en: Translations = {
       '/tools': 'Manage tools: /tools [list|disable|enable] [name...]',
       '/memory': 'Review pending memory writes / toggle the approval gate',
       '/bundles': 'List skill bundles (aliases /<name> for multiple skills)',
-      '/companion': 'Toggle or adopt a companiondex mascot (/companion, /companion list, /companion boba)',
+      '/companion': 'Toggle or adopt a petdex mascot (/companion, /companion list, /companion boba)',
       '/hatch': 'Generate a new companion (opens the companion generator)',
       '/learn': 'Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)',
       '/init': 'Generate or update AGENTS.md project instructions from a repo scan',
